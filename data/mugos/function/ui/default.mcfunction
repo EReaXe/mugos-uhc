@@ -1,0 +1,17 @@
+execute if score @s mu_key matches 1 run return run function mugos:set_pvp {v:20}
+execute if score @s mu_key matches 2 run return run function mugos:set_delay {v:35}
+execute if score @s mu_key matches 3 run return run function mugos:set_duration {v:45}
+execute if score @s mu_key matches 4 run return run function mugos:set_shield {v:30}
+execute if score @s mu_key matches 5 run return run function mugos:set_limit {v:90}
+execute if score @s mu_key matches 6 run return run function mugos:set_meetup {v:70}
+execute if score @s mu_key matches 7 run return run function mugos:set_grace {v:300}
+execute if score @s mu_key matches 8 run return run function mugos:set_width {v:2000}
+execute if score @s mu_key matches 9 run return run function mugos:set_mid {v:200}
+execute if score @s mu_key matches 10 run return run function mugos:set_late {v:100}
+execute if score @s mu_key matches 11 run return run function mugos:set_final {v:1}
+execute if score @s mu_key matches 12 run return run function mugos:set_x {v:0}
+execute if score @s mu_key matches 13 run return run function mugos:set_z {v:0}
+execute if score @s mu_key matches 14 run return run function mugos:set_gap {v:350}
+execute if score @s mu_key matches 15 run return run function mugos:set_buffer {v:0}
+execute if score @s mu_key matches 16 run return run function mugos:set_teams {v:12}
+execute if score @s mu_key matches 17 run return run function mugos:set_players {v:2}

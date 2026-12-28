@@ -1,0 +1,12 @@
+$execute if score #teams mu matches 1.. run scoreboard objectives setdisplay sidebar.team.$(c1) mu_b1
+$execute if score #teams mu matches 2.. run scoreboard objectives setdisplay sidebar.team.$(c2) mu_b2
+$execute if score #teams mu matches 3.. run scoreboard objectives setdisplay sidebar.team.$(c3) mu_b3
+$execute if score #teams mu matches 4.. run scoreboard objectives setdisplay sidebar.team.$(c4) mu_b4
+$execute if score #teams mu matches 5.. run scoreboard objectives setdisplay sidebar.team.$(c5) mu_b5
+$execute if score #teams mu matches 6.. run scoreboard objectives setdisplay sidebar.team.$(c6) mu_b6
+$execute if score #teams mu matches 7.. run scoreboard objectives setdisplay sidebar.team.$(c7) mu_b7
+$execute if score #teams mu matches 8.. run scoreboard objectives setdisplay sidebar.team.$(c8) mu_b8
+$execute if score #teams mu matches 9.. run scoreboard objectives setdisplay sidebar.team.$(c9) mu_b9
+$execute if score #teams mu matches 10.. run scoreboard objectives setdisplay sidebar.team.$(c10) mu_b10
+$execute if score #teams mu matches 11.. run scoreboard objectives setdisplay sidebar.team.$(c11) mu_b11
+$execute if score #teams mu matches 12.. run scoreboard objectives setdisplay sidebar.team.$(c12) mu_b12

@@ -1,0 +1,6 @@
+$data modify storage mugos:hud bar.pvp set value "PvP $(pmz)$(pm):$(psz)$(ps)"
+execute if score #combat mu matches 1 run data modify storage mugos:hud bar.pvp set value "PvP açık"
+execute if score #combat mu matches 0 if score #p mu matches 0 run data modify storage mugos:hud bar.pvp set value "PvP kapalı"
+$data modify storage mugos:hud bar.area set value "Alan $(bmz)$(bm):$(bsz)$(bs)"
+$execute if score #shrinking mu matches 1 run data modify storage mugos:hud bar.area set value "Daralma $(bmz)$(bm):$(bsz)$(bs)"
+execute if score #shrinking mu matches 1 if score #b mu matches 0 run data modify storage mugos:hud bar.area set value "Sınır"

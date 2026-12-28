@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:multi_action",
+  "title": "mugo's uhc",
+  "pause": false,
+  "columns": 1,
+  "actions": [
+    {
+      "label": {
+        "text": "Oyuncu menüsü",
+        "color": "aqua"
+      },
+      "tooltip": "Takım, can, sınır, süre, kurallar ve şikâyet",
+      "width": 180,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "/trigger uhc set 1"
+      }
+    },
+    {
+      "label": {
+        "text": "Yönetici paneli",
+        "color": "gold"
+      },
+      "tooltip": "Yalnızca yöneticiler içindir",
+      "width": 180,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "/trigger mu_menu set 1"
+      }
+    }
+  ],
+  "exit_action": {
+    "label": {
+      "text": "Kapat",
+      "color": "gray"
+    },
+    "width": 180
+  }
+}

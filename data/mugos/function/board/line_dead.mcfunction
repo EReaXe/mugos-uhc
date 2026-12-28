@@ -1,0 +1,1 @@
+$scoreboard players display name m.$(slot) mu_b$(n) [{text:"$(player)",color:"dark_gray",strikethrough:true},{text:"  ✖",color:"red",strikethrough:false},{text:"  ⚔ $(k)",color:"gray",strikethrough:false}]

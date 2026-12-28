@@ -1,0 +1,11 @@
+$scoreboard players set #$(id) mu_away 0
+$scoreboard players set #$(id) mu_npc 0
+$scoreboard players set #$(id) mu_kill 0
+$scoreboard players set #$(id) mu_dealt 0
+$scoreboard players set #$(id) mu_got 0
+$scoreboard players set #$(id) mu_heal 0
+$scoreboard players set #$(id) mu_dia 0
+$scoreboard players set #$(id) mu_gap 0
+$scoreboard players set #$(id) mu_far 0
+$scoreboard players set #$(id) mu_life 0
+$scoreboard players set #$(id) mu_real 0

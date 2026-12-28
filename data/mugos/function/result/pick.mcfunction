@@ -1,0 +1,12 @@
+execute if score #c1 mu matches 1 run scoreboard players set #win mu 1
+execute if score #c2 mu matches 1 run scoreboard players set #win mu 2
+execute if score #c3 mu matches 1 run scoreboard players set #win mu 3
+execute if score #c4 mu matches 1 run scoreboard players set #win mu 4
+execute if score #c5 mu matches 1 run scoreboard players set #win mu 5
+execute if score #c6 mu matches 1 run scoreboard players set #win mu 6
+execute if score #c7 mu matches 1 run scoreboard players set #win mu 7
+execute if score #c8 mu matches 1 run scoreboard players set #win mu 8
+execute if score #c9 mu matches 1 run scoreboard players set #win mu 9
+execute if score #c10 mu matches 1 run scoreboard players set #win mu 10
+execute if score #c11 mu matches 1 run scoreboard players set #win mu 11
+execute if score #c12 mu matches 1 run scoreboard players set #win mu 12

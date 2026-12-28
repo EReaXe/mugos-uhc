@@ -1,0 +1,12 @@
+execute if entity @s[team=mu1] run return run function mugos:watch/lock {team:"mu1"}
+execute if entity @s[team=mu2] run return run function mugos:watch/lock {team:"mu2"}
+execute if entity @s[team=mu3] run return run function mugos:watch/lock {team:"mu3"}
+execute if entity @s[team=mu4] run return run function mugos:watch/lock {team:"mu4"}
+execute if entity @s[team=mu5] run return run function mugos:watch/lock {team:"mu5"}
+execute if entity @s[team=mu6] run return run function mugos:watch/lock {team:"mu6"}
+execute if entity @s[team=mu7] run return run function mugos:watch/lock {team:"mu7"}
+execute if entity @s[team=mu8] run return run function mugos:watch/lock {team:"mu8"}
+execute if entity @s[team=mu9] run return run function mugos:watch/lock {team:"mu9"}
+execute if entity @s[team=mu10] run return run function mugos:watch/lock {team:"mu10"}
+execute if entity @s[team=mu11] run return run function mugos:watch/lock {team:"mu11"}
+execute if entity @s[team=mu12] run return run function mugos:watch/lock {team:"mu12"}
