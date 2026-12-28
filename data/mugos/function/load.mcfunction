@@ -73,3 +73,6 @@ scoreboard players set #neg mu -1
 scoreboard players set #ten mu 10
 function mugos:board/load
 execute unless score #grace mu matches 1.. run scoreboard players set #grace mu 300
+scoreboard players add #feedback mu 0
+function mugos:config/feedback
+execute if score #active mu matches 0 if score #practice mu matches 1 run function mugos:config/restore_own

@@ -29,7 +29,7 @@ execute if score @s mu_menu matches 26 run return run function mugos:ui/team {te
 execute if score @s mu_menu matches 27 run return run function mugos:ui/team {team:0}
 execute if score @s mu_menu matches 28 run return run function mugos:ui/team {team:-1}
 execute if score @s mu_menu matches 29 run return run function mugos:ui/team {team:-2}
-execute if score @s mu_menu matches 30 run return run function mugos:start
+execute if score @s mu_menu matches 30 run return run function mugos:ui/begin
 execute if score @s mu_menu matches 138 run return run function mugos:ui/on
 execute if score @s mu_menu matches 139 run return run function mugos:ui/off
 execute if score @s mu_menu matches 140 run return run function mugos:ui/shrink
@@ -43,7 +43,6 @@ execute if score @s mu_menu matches 147 run return run function mugos:edit_gap
 execute if score @s mu_menu matches 148 run return run function mugos:edit_buffer
 execute if score @s mu_menu matches 149 run return run function mugos:ui/here
 execute if score @s mu_menu matches 150 run return run function mugos:edit_difficulty
-execute if score @s mu_menu matches 151 run return run function mugos:toggle_friendly
 execute if score @s mu_menu matches 152 run return run function mugos:toggle_nether
 execute if score @s mu_menu matches 153 run return run function mugos:toggle_locator
 execute if score @s mu_menu matches 154 run return run function mugos:toggle_hud
@@ -64,6 +63,14 @@ execute if score @s mu_menu matches 168 run return run function mugos:toggle_mob
 execute if score @s mu_menu matches 169 run return run function mugos:toggle_grief
 execute if score @s mu_menu matches 170 run return run function mugos:toggle_debug
 execute if score @s mu_menu matches 171 run return run function mugos:toggle_spectate
+execute if score @s mu_menu matches 240 run return run function mugos:ui/ask {title:"PvP’yi aç",text:"Oyuncular hemen birbirine hasar verebilir. Planlanan dakika beklenmez.",yes:"PvP’yi aç",go:138}
+execute if score @s mu_menu matches 241 run return run function mugos:ui/ask {title:"PvP’yi kapat",text:"Oyuncular birbirine hasar veremez. PvP dakikası henüz gelmediyse o dakikada yeniden açılır.",yes:"PvP’yi kapat",go:139}
+execute if score @s mu_menu matches 242 run return run function mugos:ui/ask {title:"Daralmayı başlat",text:"Sınır hemen küçülmeye başlar. Bu işlem geri alınamaz.",yes:"Daralmayı başlat",go:140}
+execute if score @s mu_menu matches 243 run return run function mugos:ui/staff
+execute if score @s mu_menu matches 244 run return run function mugos:ui/staff_set {op:"add"}
+execute if score @s mu_menu matches 246 run return run function mugos:ui/staff_set {op:"remove"}
+execute if score @s mu_menu matches 245 run return run function mugos:config/toggle_feedback
+execute if score @s mu_menu matches 100001.. run return run function mugos:ui/staff_pick
 execute if score #active mu matches 1 run return 0
 execute if score @s mu_menu matches 172 run return run function mugos:ui/lobby_confirm
 execute if score @s mu_menu matches 173 run return run function mugos:ui/prepare

@@ -1,0 +1,150 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "Mugo's UHC",
+    "color": "gold",
+    "bold": true,
+    "extra": [
+      {
+        "text": "  ›  Oyuncu menüsü",
+        "color": "white",
+        "bold": false
+      }
+    ]
+  },
+  "pause": false,
+  "after_action": "none",
+  "body": [
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "minecraft:golden_apple"
+      },
+      "show_decorations": false,
+      "show_tooltip": false,
+      "description": {
+        "contents": {
+          "text": "Ne yapmak istiyorsun?",
+          "color": "gold",
+          "extra": [
+            {
+              "text": "\nKısayol: sohbete /trigger uhc yaz.",
+              "color": "gray"
+            }
+          ]
+        },
+        "width": 285
+      }
+    }
+  ],
+  "columns": 2,
+  "actions": [
+    {
+      "label": {
+        "text": "Maç durumu",
+        "color": "aqua"
+      },
+      "tooltip": "Süre, PvP, sınır, sıradaki olay ve öldürmelerin.",
+      "width": 150,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "/trigger uhc set 8"
+      }
+    },
+    {
+      "label": {
+        "text": "Takımım",
+        "color": "aqua"
+      },
+      "tooltip": "Takım arkadaşlarının canı, durumu ve öldürmeleri.",
+      "width": 150,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "/trigger uhc set 2"
+      }
+    },
+    {
+      "label": {
+        "text": "Takım sohbeti",
+        "color": "green"
+      },
+      "tooltip": "Yalnızca takımının göreceği bir mesaj yaz.",
+      "width": 150,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "/trigger uhc set 12"
+      }
+    },
+    {
+      "label": {
+        "text": "Koordinat paylaş",
+        "color": "green"
+      },
+      "tooltip": "Yerini yalnızca yaşayan takım arkadaşlarına gönderir.",
+      "width": 150,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "/trigger uhc set 3"
+      }
+    },
+    {
+      "label": {
+        "text": "Kurallar",
+        "color": "white"
+      },
+      "tooltip": "Neyin serbest, neyin yasak olduğu.",
+      "width": 150,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "/trigger uhc set 5"
+      }
+    },
+    {
+      "label": {
+        "text": "Maç ayarları",
+        "color": "white"
+      },
+      "tooltip": "Bu maçın süreleri, haritası ve yasak eşyaları.",
+      "width": 150,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "/trigger uhc set 6"
+      }
+    },
+    {
+      "label": {
+        "text": "Yöneticiye ulaş",
+        "color": "yellow"
+      },
+      "tooltip": "Takıldıysan veya bir sorun varsa yönetici çağır.",
+      "width": 150,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "/trigger uhc set 11"
+      }
+    },
+    {
+      "label": {
+        "text": "Oyuncu şikâyet et",
+        "color": "red"
+      },
+      "tooltip": "Yalnızca yöneticiler görür.",
+      "width": 150,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "/trigger uhc set 10"
+      }
+    }
+  ],
+  "exit_action": {
+    "label": {
+      "text": "Kapat",
+      "color": "gray"
+    },
+    "width": 200,
+    "action": {
+      "type": "minecraft:run_command",
+      "command": "/trigger uhc set 99"
+    }
+  }
+}

@@ -1,7 +1,31 @@
 {
   "type": "minecraft:multi_action",
-  "title": "mugo's uhc",
+  "title": "Mugo's UHC",
   "pause": false,
+  "after_action": "none",
+  "body": [
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "minecraft:golden_apple"
+      },
+      "show_decorations": false,
+      "show_tooltip": false,
+      "description": {
+        "contents": {
+          "text": "Vanilla UHC",
+          "color": "gold",
+          "extra": [
+            {
+              "text": "\nCan kendiliğinden yenilenmez. Son kalan takım kazanır.",
+              "color": "gray"
+            }
+          ]
+        },
+        "width": 285
+      }
+    }
+  ],
   "columns": 1,
   "actions": [
     {
@@ -9,8 +33,8 @@
         "text": "Oyuncu menüsü",
         "color": "aqua"
       },
-      "tooltip": "Takım, can, sınır, süre, kurallar ve şikâyet",
-      "width": 180,
+      "tooltip": "Maç durumu, takımın, kurallar ve yardım.",
+      "width": 200,
       "action": {
         "type": "minecraft:run_command",
         "command": "/trigger uhc set 1"
@@ -21,11 +45,11 @@
         "text": "Yönetici paneli",
         "color": "gold"
       },
-      "tooltip": "Yalnızca yöneticiler içindir",
-      "width": 180,
+      "tooltip": "Maçı kurar ve yönetir. Yalnızca yöneticilere açıktır.",
+      "width": 200,
       "action": {
         "type": "minecraft:run_command",
-        "command": "/trigger mu_menu set 1"
+        "command": "/trigger uhc set 100"
       }
     }
   ],
@@ -34,6 +58,10 @@
       "text": "Kapat",
       "color": "gray"
     },
-    "width": 180
+    "width": 200,
+    "action": {
+      "type": "minecraft:run_command",
+      "command": "/trigger uhc set 99"
+    }
   }
 }

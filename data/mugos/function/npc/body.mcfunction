@@ -1,4 +1,5 @@
-$data merge entity @s {Tags:["mu_npc"],profile:{name:"$(player)"},hide_description:1b,CustomNameVisible:1b,Invulnerable:0b,attributes:[{id:"minecraft:max_health",base:1024d}]}
+data merge entity @s {Tags:["mu_npc"],hide_description:1b,CustomNameVisible:1b,Invulnerable:0b,attributes:[{id:"minecraft:max_health",base:1024d}]}
+$data modify entity @s profile set value {name:"$(player)"}
 data modify entity @s Health set value 1000f
 data modify entity @s Rotation set from storage mugos:npc body.Rotation
 data modify entity @s Motion set from storage mugos:npc body.Motion

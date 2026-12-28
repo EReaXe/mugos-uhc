@@ -1,1 +1,0 @@
-$tellraw @s [{text:"Geçen  ",color:"gray"},{text:"$(secmz)$(secm):$(secsz)$(secs)",color:"white"},{text:"   Kalan  ",color:"gray"},{text:"$(remainmz)$(remainm):$(remainsz)$(remains)",color:"white"},{text:"   $(event)  ",color:"gray"},{text:"$(nextmz)$(nextm):$(nextsz)$(nexts)",color:"yellow"}]

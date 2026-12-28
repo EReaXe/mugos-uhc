@@ -5,7 +5,7 @@ $execute if score #shield mu matches 1.. run effect give @a[tag=mu_alive] minecr
 time set day
 function mugos:messages/start
 execute as @a at @s run playsound minecraft:entity.player.levelup master @s ~ ~ ~ 1 1
-title @a subtitle {text:"mugo's uhc",color:"gold"}
+title @a subtitle {text:"Mugo's UHC",color:"gold"}
 title @a title {text:"BAŞLA!",color:"gold",bold:true}
 function mugos:events
 function mugos:tournament/display

@@ -1,0 +1,1 @@
+$data modify storage mugos:ui pteam.rows append value {text:"$(player)",color:"$(mcrow)",extra:[{text:"   ❤ $(hp)",color:"red"},{text:"   ⚔ $(kills)",color:"gray"},{text:"$(state)",color:"$(mcstate)"},{text:"\n"}]}

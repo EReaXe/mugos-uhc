@@ -1,5 +1,5 @@
-execute unless score #active mu matches 1 run return run tellraw @s {text:"Maç henüz başlamadı.",color:"yellow"}
-execute unless entity @s[tag=mu_alive] run return run tellraw @s {text:"Koordinatı yalnızca yaşayan oyuncular paylaşabilir.",color:"yellow"}
+execute unless score #active mu matches 1 run return run function mugos:player/nomatch
+execute unless entity @s[tag=mu_alive] run return run function mugos:player/notice {mctext:"yellow",text:"Koordinatı yalnızca yaşayan oyuncular paylaşabilir."}
 execute store result score #wx mu run data get entity @s Pos[0]
 execute store result score #wy mu run data get entity @s Pos[1]
 execute store result score #wz mu run data get entity @s Pos[2]

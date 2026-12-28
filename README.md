@@ -1,4 +1,4 @@
-# mugo's uhc
+# Mugo's UHC
 
 24 oyuncu, 12 × 2 takım ve 90 dakika için hazırlanmış Vanilla UHC datapack'i. Oyuncu sayısı farklıysa süreleri ve harita boyutunu kendisi ayarlar.
 
@@ -37,13 +37,19 @@ Operatör olarak `/datapack list` yazın. Listede `mugosuhc` görünmelidir.
 
 ### Yönetici yetkisi verme
 
-Paneli kullanacak kişi, operatörken veya komutlar açıkken bir kez şunu yazar:
+G tuşuyla menüyü açın, **Yönetici paneli → Yönetici ol** düğmesine basın. Oyun onay sorarsa kabul edin, panel açılır. Düğme yalnızca komut izni olanlarda çalışır: sunucuda operatör, tek oyunculu dünyada komutları açık olan dünya sahibi. Komutlar kapalıysa **Esc → LAN'a Aç** ekranından izin verin.
+
+İsterseniz aynı işi komutla da yapabilirsiniz:
 
 ```mcfunction
 /tag @s add mu_admin
 ```
 
-Başka birine yetki vermek için `/tag OyuncuAdı add mu_admin`, geri almak için `/tag OyuncuAdı remove mu_admin` yazın. Bu yetki operatörlük kalksa da silinmez. Yalnızca güvendiğiniz kişilere verin.
+İlk yöneticiden sonra komuta gerek yoktur: **Yönetici paneli → Yöneticiler** ekranında oyuncuya tıklayın, sonra **Yönetici yap** veya **Yetkiyi kaldır** düğmesine basın. Liste yalnızca çevrimiçi oyuncuları gösterir ve kendi yetkinizi kaldıramazsınız. Çevrimdışı birinin yetkisini almak için bağlanmasını bekleyin. Komutla yapmak isterseniz: `/tag OyuncuAdı add mu_admin` ve `/tag OyuncuAdı remove mu_admin`.
+
+Yönetici yetkisi operatörlük kalksa da silinmez. Yalnızca güvendiğiniz kişilere verin.
+
+Takım adını değiştirmek ayrıca operatörlük ister, çünkü oyun yazılan adı bir komutla kaydeder.
 
 ### Güncelleme
 
@@ -57,10 +63,10 @@ Yönetici için en kısa yol:
 
 1. **G** tuşuna basın, **Yönetici paneli**'ni açın.
 2. **1. Lobi → Herkesi topla** düğmesine basın.
-3. **2. Oyuncular ve takımlar → Herkesi ekle** ile oyuncuları seçin.
+3. Paneli yeniden açın. **2. Oyuncular ve takımlar → Herkesi ekle** ile oyuncuları seçin.
 4. Aynı ekranda **Takımları karıştır → Kura çek** ile takımları dağıtın.
 5. **3. Haritayı hazırla → Yüklemeyi başlat** düğmesine basın ve bitmesini bekleyin.
-6. **4. Maçı başlat → Başlat** düğmesine basın. 10 saniyelik geri sayımdan sonra maç başlar.
+6. **4. Maçı başlat → Maçı başlat** düğmesine basın. 10 saniyelik geri sayımdan sonra maç başlar.
 
 > **Dikkat:** Maç başlarken katılımcıların envanteri, ender sandığı, XP'si ve efektleri silinir. Katılımcı olmayan herkes izleyici olur. Değer verdiğiniz bir dünyada denemeyin.
 
@@ -73,13 +79,13 @@ Yönetici için en kısa yol:
 | Yol | Ne açılır |
 |---|---|
 | **G** tuşu (Hızlı Eylemler) | Oyuncu menüsü ve Yönetici paneli seçenekleri |
-| **Esc** menüsü | Aynı seçenekler. Düğme `mugo's uhc` veya **Özel Ayarlar...** adıyla görünür. |
+| **Esc** menüsü | Aynı seçenekler. Düğme `Mugo's UHC` veya **Özel Ayarlar...** adıyla görünür. |
 | `/trigger uhc` | Oyuncu menüsü |
 | `/trigger mu_menu set 1` | Yönetici paneli |
 
 G tuşu çalışmıyorsa **Seçenekler → Kontroller** ekranında **Hızlı Eylemler** tuşunun atamasına bakın.
 
-**Yönetici paneli** düğmesini herkes görür, ama panel yalnızca `mu_admin` etiketi olanlarda açılır.
+**Yönetici paneli** düğmesini herkes görür, ama panel yalnızca yöneticilerde açılır. Diğerleri **Yönetici ol** ekranını görür.
 
 ---
 
@@ -87,20 +93,25 @@ G tuşu çalışmıyorsa **Seçenekler → Kontroller** ekranında **Hızlı Eyl
 
 ### Ana ekran (Yönetim)
 
-Üstteki sarı yazı sıradaki adımı söyler. Biten adımın numarası yerine yeşil ✓ görünür.
+En üstte **Sıradaki adım** ne yapmanız gerektiğini söyler. Altındaki listede lobi, kadro ve haritanın durumu renkli görünür: yeşil hazır, sarı sürüyor veya eksik, kırmızı yapılmadı.
+
+Düğmelerde yeşil ✓ biten adımı, sarı ▶ sıradaki adımı gösterir. Bir düğmenin ne yaptığını görmek için farenizi üstünde bekletin.
 
 | Düğme | Ne yapar |
 |---|---|
 | **1. Lobi** | Lobi kurma onayını açar. |
 | **2. Oyuncular ve takımlar** | Kimin oynayacağını ve takımları seçtiğiniz ekranı açar. |
 | **3. Haritayı hazırla** | Alanı önceden yükleme onayını açar. |
-| **4. Maçı başlat** | Maç özetini ve başlatma onayını açar. |
-| **Maç ayarları** | Süreler, harita, kurallar ve yasaklar. |
-| **Hazırlık durumu** | Yükleme yüzdesi, durdurma ve bekleyen başlatmayı iptal etme. |
-| **Yaratıcı / Macera** | Lobideyken yalnızca sizin oyun modunuzu değiştirir. |
+| **4. Maçı başlat** | Son kontrolü ve maç özetini açar. Hemen başlatmaz. |
+| **Maç ayarları** | Süreler, harita, kurallar, yasaklar ve dünya. |
+| **Hazırlık durumu** | Yükleme çubuğu, durdurma ve bekleyen başlatmayı iptal etme. |
+| **Oyun modum** | Lobideyken sizi Yaratıcı ve Macera modu arasında geçirir. |
 | **Oyuncu menüsü** | Oyuncuların gördüğü menüyü açar. |
+| **Yöneticiler** | Yönetici listesi, yetki verme ve kaldırma. |
 
-Bütün ekranlarda **‹ Geri** bir önceki ekrana döner, **Vazgeç** işlemi yapmadan çıkar, **Kapat** menüyü kapatır.
+Menü tıklamalarının sohbette yanıt yazmaması için komut yanıtları kapalıdır (`send_command_feedback`). Bu, diğer komutların başarı mesajlarını da gizler, hatalar yine görünür. **Yöneticiler → Komut mesajları** ile açabilirsiniz.
+
+Bütün ekranlarda en alttaki düğme çıkıştır: **‹ Geri** bir önceki ekrana döner, **Vazgeç** işlemi yapmadan çıkar, **Kapat** menüyü kapatır. Bir işlem yapılamazsa açılan ekran nedenini yazar ve düzelten düğmeyi gösterir. Örneğin **Ayarlar çelişiyor** ekranındaki **Ayarı düzelt** sizi ilgili ayara götürür.
 
 ### 1. Lobi
 
@@ -113,22 +124,25 @@ Lobi, bulunduğunuz chunk'ın üstünde Y=300 seviyesine kurulur. Orada 13 × 13
 | Düğme | Ne yapar |
 |---|---|
 | **Herkesi ekle** | Çevrimiçi herkesi katılımcı yapar. |
-| **Oyuncu listesi** | Oyuncuları tek tek yönetir. ✓ katılıyor, – katılmıyor demektir. |
+| **Oyuncu listesi** | Oyuncuları tek tek yönetir. ✓ oynuyor, – oynamıyor demektir. |
 | **Takımları karıştır** | Katılımcıları rastgele takımlara dağıtma onayını açar. |
-| **Seçimi temizle** | Çevrimiçi herkesi katılımcılıktan çıkarır. |
 | **Takım adı ve rengi** | Takımın adını ve rengini değiştirir. |
-| **Otomatik ölçek** | Oyuncu sayısına göre ayar seçmeyi açar veya kapatır. |
 | **Takım sayısı** | Takım sayısını elle belirler. |
 | **Takım başına** | Bir takımdaki oyuncu sayısını elle belirler. |
+| **Otomatik ölçek** | Oyuncu sayısına göre ayar seçmeyi açar veya kapatır. |
+| **Seçimi temizle** | Çevrimiçi herkesi katılımcılıktan çıkarır. |
+
+Ekranın üstünde kadronun eksik mi, fazla mı olduğu ve ne yapmanız gerektiği yazar.
 
 **Oyuncu listesi**'nde bir isme tıklayınca:
 
 | Düğme | Ne yapar |
 |---|---|
 | **1–12 numaralı takımlar** | Oyuncuyu katılımcı yapar ve o takıma koyar. |
-| **Katılımcı** | Oyuncuyu katılımcı yapar, takımını değiştirmez. |
-| **Takımsız** | Oyuncu katılımcı kalır, takımından çıkar. |
-| **Çıkar** | Oyuncuyu maçtan ve takımından çıkarır. |
+| **Takımsız ekle** | Oyuncuyu katılımcı yapar, takımı sonra belirlenir. |
+| **Maçtan çıkar** | Oyuncuyu maçtan ve takımından çıkarır. |
+
+Takım numarası ayarlı takım sayısından büyükse **Takım sayısını değiştir** düğmesi çıkar.
 
 **Takımları karıştır** ekranındaki **Kura çek** mevcut takımları siler ve yeniden dağıtır.
 
@@ -138,7 +152,7 @@ Lobi, bulunduğunuz chunk'ın üstünde Y=300 seviyesine kurulur. Orada 13 × 13
 
 ### 3. Haritayı hazırla
 
-**Yüklemeyi başlat** maç alanını önceden oluşturur ve her takım için güvenli başlangıç noktası arar. 2000 blokluk harita uzun sürer ve disk alanı ister. İlerleme lobide alt satırda ve **Hazırlık durumu** ekranında görünür. Beklerken takımları düzenleyebilirsiniz.
+**Harita ayarları** genişliği ve merkezi değiştirdiğiniz ekrana gider. **Yüklemeyi başlat** maç alanını önceden oluşturur ve her takım için güvenli başlangıç noktası arar. 2000 blokluk harita uzun sürer ve disk alanı ister. İlerleme lobide alt satırda ve **Hazırlık durumu** ekranında görünür. Beklerken takımları düzenleyebilirsiniz.
 
 Yeterli güvenli nokta bulunamazsa farklı noktalarla iki kez daha denenir. Yine olmazsa maç başlamaz ve yöneticiler uyarılır. Bu durumda merkezi değiştirin, haritayı büyütün veya yeni dünya açın.
 
@@ -146,19 +160,19 @@ Yeterli güvenli nokta bulunamazsa farklı noktalarla iki kez daha denenir. Yine
 
 | Düğme | Ne yapar |
 |---|---|
-| **Yenile** | Yüzdeyi günceller. |
+| **Yenile** | Yükleme çubuğunu ve durumu günceller. |
 | **Maçı başlat ›** | Başlatma onayına gider. |
 | **Yüklemeyi durdur** | Harita hazırlığını iptal eder. Oluşmuş arazi silinmez. |
 | **Başlatmayı iptal et** | Bekleyen başlatmayı veya geri sayımı durdurur, ayarların kilidini açar. |
 
 ### 4. Maçı başlat
 
-Onay ekranında takım, süre ve harita özeti görünür. **Başlat** düğmesine bastıktan sonra:
+Onay ekranında maçın özeti ile lobi, kadro ve haritanın durumu görünür. **Ayarları gözden geçir** maç ayarlarına gider. **Maçı başlat** düğmesine bastıktan sonra:
 
-- Kadro eksikse beklenir. Takımlar tamamlanınca kendiliğinden devam eder.
+- Kadro eksikse beklenir ve neyin beklendiği ekranda yazar. Takımlar tamamlanınca kendiliğinden devam eder.
 - Harita hazır değilse hazırlanır ve ayarlar kilitlenir.
 - Her şey hazır olunca 10 saniyelik geri sayım başlar.
-- Geri sayımda bir katılımcı veya başlatan yönetici çıkarsa sayım durur. Yeniden **Başlat**'a basmanız gerekir.
+- Geri sayımda bir katılımcı veya başlatan yönetici çıkarsa sayım durur. Yeniden **Maçı başlat**'a basmanız gerekir.
 - Takımlar yerlerine ışınlanır. Herkes yerleşene kadar kimse hareket edemez. Kilit açılınca saat 00:00'dan başlar.
 
 ### Maç sırasında (Maç yönetimi)
@@ -167,18 +181,22 @@ Maç başlayınca aynı panel bu ekrana dönüşür. Ayarlar ve takımlar kilitl
 
 | Düğme | Ne yapar |
 |---|---|
+| **Yenile** | Bilgileri günceller. |
 | **Hayattakiler** | Çevrimiçi yaşayan oyuncuları listeler. |
-| **Yenile** | Süreyi ve takım sayısını günceller. |
-| **PvP'yi şimdi aç** | PvP'yi beklemeden açar. |
-| **PvP'yi kapat** | PvP'yi kapatır. Planlanan PvP dakikası henüz gelmediyse o dakikada yeniden açılır. |
-| **Daralmayı şimdi başlat** | Sınırı beklemeden küçültmeye başlar. |
-| **Maçı bitir** | Onay ister. **Bitir** derseniz maç kazanan ilan edilmeden biter. |
+| **PvP’yi aç** | PvP'yi beklemeden açar. |
+| **PvP’yi kapat** | PvP açıkken onun yerinde görünür. Planlanan PvP dakikası henüz gelmediyse o dakikada yeniden açılır. |
+| **Daralmayı başlat** | Sınırı beklemeden küçültmeye başlar. |
+| **Oyuncu menüsü** | Oyuncuların gördüğü menüyü açar. |
+| **Maçı bitir** | Maçı kazanan ilan etmeden bitirir. |
+| **Yöneticiler** | Yönetici listesi, yetki verme ve kaldırma. |
+
+PvP, daralma ve bitirme düğmeleri önce onay ister. Ekranda geçen ve kalan süre, PvP durumu, sıradaki olay, yaşayanlar ve sınır da görünür.
 
 Oyuncuların şikâyet ve yardım istekleri sohbetinize düşer. Bunları yalnızca `mu_admin` etiketi olanlar görür. Datapack kimseye otomatik ceza vermez.
 
 ### Maç bittikten sonra
 
-Sonuç ve istatistikler sohbette yazılır. Eski sonuçları `/data get storage mugos:game history` ile görebilirsiniz. Oyun kuralları ve zorluk maçtan önceki hâline döner. Envanterler ve arazi geri gelmez. Yeni maç için yeni dünya açın. Aynı dünyada başlatmaya çalışırsanız panel uyarır.
+Sonuç ve istatistikler sohbette yazılır. Eski sonuçları görmek için önce **Yöneticiler → Komut mesajları** ayarını açın, sonra `/data get storage mugos:game history` yazın. Oyun kuralları ve zorluk maçtan önceki hâline döner. Envanterler ve arazi geri gelmez. Yeni maç için yeni dünya açın. Aynı dünyada başlatmaya çalışırsanız panel uyarır.
 
 ### Maç ayarları
 
@@ -189,12 +207,12 @@ Ayarları maç başlamadan değiştirin. Seçimleriniz sunucu yeniden başlasa d
 | **Otomatik ölçek** | Takım, süre ve harita boyutunu katılımcı sayısına göre seçer. |
 | **Süreler** | PvP, daralma, meetup ve maç süresi. |
 | **Harita ve sınır** | Merkez, genişlik ve sınır aşamaları. |
-| **Oynanış kuralları** | Zorluk, takım içi hasar, Nether ve ekran bilgileri. |
+| **Oynanış kuralları** | Zorluk, Nether ve ekran bilgileri. |
 | **Yasaklar** | Yasak eşyalar ve köylü ticareti. |
 | **Dünya** | Hava, gece-gündüz ve yaratıklar. |
 | **Tüm ayarları varsayılana döndür** | Onay ister. **Sıfırla** derseniz ayarlar sıfırlanır, oyuncular ve takımlar korunur. |
 
-Bir sayıyı değiştirmek için ayara tıklayın, kaydırıcıyı çekin veya sayıyı yazın, sonra **Kaydet**'e basın. **Varsayılana dön** yalnızca o ayarı sıfırlar.
+Bir sayıyı değiştirmek için ayara tıklayın, kaydırıcıyı çekin veya sayıyı yazın, sonra **Kaydet**'e basın. Değer aralık dışındaysa kaydedilmez, ekran açık kalır ve izin verilen aralığı yazar. **Varsayılana dön** yalnızca o ayarı sıfırlar.
 
 #### Otomatik ölçek
 
@@ -248,21 +266,22 @@ Merkez veya genişlik değişirse haritayı yeniden hazırlayın.
 
 #### Oynanış kuralları
 
-Bu ekranda ve **Dünya** ekranında ✓ açık, – kapalı demektir. Tıkladığınız an değişir.
+Bu ekranda ve **Dünya** ekranında her ayarın yanında yeşil **Açık** veya kırmızı **Kapalı** yazar. Tıkladığınız an değişir.
 
 | Düğme | Varsayılan | Ne yapar |
 |---|---|---|
 | **Zorluk** | Zor | Kolay, Normal ve Zor arasında geçer. |
-| **Takım içi hasar** | açık | PvP açılınca takım arkadaşları birbirine hasar verebilir. |
 | **Nether** | kapalı | Kapalıyken Nether'e giren oyuncu geri gönderilir. End her zaman kapalıdır. |
 | **Takım yönü oku** | açık | Alt satırda en yakın takım arkadaşının yönünü gösterir. |
 | **Alt bilgi satırı** | açık | Ekranın altındaki süre, sınır ve koordinat satırı. |
 | **Ölüm mesajları** | açık | Oyunun kendi ölüm mesajları. |
 | **Gelişim mesajları** | açık | Kazanılan gelişimler sohbette görünür. |
 
+Takım arkadaşları birbirine hiçbir zaman hasar veremez, PvP açıkken de. Bunun ayarı yoktur. Oyundan düşen arkadaşınızın yerinde kalan karakter de korunur. Lav ve ateş gibi dolaylı hasarlar ise işler.
+
 #### Yasaklar
 
-Hepsi varsayılan olarak yasaktır: **Büyülü altın elma**, **Ölümsüzlük totemi**, **Yenilenme iksiri**, **Yenilenme güveci**, **Köylü ticareti** ve **Gürz**. Tıklayarak **✖ Yasak** ve **✓ Serbest** arasında geçirin. Yasak eşya envanterden silinir ve oyuncuya nedeni yazılır. Normal altın elma ve anlık iyileştirme iksiri her zaman serbesttir.
+Hepsi varsayılan olarak yasaktır: **Büyülü altın elma**, **Ölümsüzlük totemi**, **Yenilenme iksiri**, **Yenilenme güveci**, **Köylü ticareti** ve **Gürz**. Tıklayarak **Yasak** ve **Serbest** arasında geçirin. Yasak eşya envanterden silinir ve oyuncuya nedeni yazılır. Normal altın elma ve anlık iyileştirme iksiri her zaman serbesttir.
 
 #### Dünya
 
@@ -292,22 +311,22 @@ Menüyü **G → Oyuncu menüsü** ile veya `/trigger uhc` yazarak açın.
 
 | Düğme | Ne yapar | Komutu |
 |---|---|---|
-| **Takım ve can** | Takımınızın canını, öldürmelerini ve durumunu gösterir. | `/trigger uhc set 2` |
-| **Koordinat paylaş** | Yerinizi yalnızca yaşayan takım arkadaşlarınıza gönderir. | `/trigger uhc set 3` |
+| **Maç durumu** | Geçen ve kalan süre, PvP, sıradaki olay, yaşayanlar, sınır, sizin ve takımınızın öldürmeleri. | `/trigger uhc set 8` |
+| **Takımım** | Takım arkadaşlarınızın canı, öldürmeleri ve durumu. | `/trigger uhc set 2` |
 | **Takım sohbeti** | Mesajı yazıp **Gönder**'e basın. Yalnızca takımınız görür. | `/tm mesaj` |
-| **Öldürmeler** | Sizin ve takımınızın öldürme sayısı. | `/trigger uhc set 9` |
-| **Süre** | Geçen süre, kalan süre ve sıradaki olay. | `/trigger uhc set 8` |
-| **Sınır** | Şu anki sınır ve sonraki hedef. | `/trigger uhc set 7` |
+| **Koordinat paylaş** | Yerinizi yalnızca yaşayan takım arkadaşlarınıza gönderir. | `/trigger uhc set 3` |
 | **Kurallar** | Oyuncu kuralları. **Yasak eşyalar ve ayarlar** düğmesi maç ayarlarına gider. | `/trigger uhc set 5` |
 | **Maç ayarları** | Bu maçın süreleri, haritası ve yasakları. | `/trigger uhc set 6` |
-| **Oyuncu şikâyet et** | Önce oyuncuyu, sonra nedeni seçin. Yalnızca yöneticiler görür. | `/trigger uhc set 10` |
 | **Yöneticiye ulaş** | Konu seçin. Yöneticiler adınızı ve yerinizi görür. | `/trigger uhc set 11` |
+| **Oyuncu şikâyet et** | Önce oyuncuyu, sonra nedeni seçin. Yalnızca yöneticiler görür. | `/trigger uhc set 10` |
+
+Maç başlamadan **Maç durumu** ve **Takımım** boştur. Bilgiler menü açıkken kendiliğinden değişmez, **Yenile**'ye basın.
 
 Şikâyet nedenleri: **Hile veya X-Ray**, **PvP öncesi zarar verme**, **Takım öldürme**, **Takımlar arası ittifak**, **Yayından konum öğrenme**, **Diğer**.
 
 Yardım konuları: **Takıldım**, **Bağlantı sorunu**, **Kural sorusu**, **Oyun hatası**, **Yönetici gelsin**.
 
-İki bildirim arasında 10 saniye beklemeniz gerekir.
+İki bildirim arasında 10 saniye beklemeniz gerekir. Çevrimiçi yönetici yoksa bildiriminiz kimseye ulaşmaz ve ekranda bu yazar.
 
 ### Ekranda ne görünür
 
@@ -352,7 +371,7 @@ Takım arkadaşınız yaşıyorsa yalnızca onu izlersiniz. Takımınız tamamen
 |---|---|---:|
 | 00:00 | Maç başlar, 30 saniye hasar koruması | 2000 |
 | 00:30 | Koruma biter | 2000 |
-| 20:00 | PvP ve takım içi hasar açılır | 2000 |
+| 20:00 | PvP açılır | 2000 |
 | 35:00 | Sınır daralmaya başlar | 2000 → 200 |
 | 70:00 | Meetup: yüzeye çıkın, merkeze ilerleyin | 600 |
 | 80:00 | Son 10 dakika | 200 → 100 |
@@ -376,8 +395,10 @@ Maç sonunda MVP, en çok öldürme, en uzak öldürme, hasar, iyileşme, elmas,
 
 | Sorun | Çözüm |
 |---|---|
-| G tuşunda veya Esc menüsünde `mugo's uhc` yok | Dünyayı kapatıp açın, sunucuyu yeniden başlatın. `/reload` yetmez. Sonra `/datapack list` ile kontrol edin. |
-| Yönetici paneli açılmıyor | `/tag @s add mu_admin` yazın. |
+| G tuşunda veya Esc menüsünde `Mugo's UHC` yok | Dünyayı kapatıp açın, sunucuyu yeniden başlatın. `/reload` yetmez. Sonra `/datapack list` ile kontrol edin. |
+| Komut yazınca yanıt görünmüyor | **Yöneticiler → Komut mesajları** ayarını açın. |
+| Yönetici paneli açılmıyor | **Yönetici ol** düğmesine basın veya `/tag @s add mu_admin` yazın. |
+| **Yönetici ol** işe yaramıyor | Komut izniniz yok. Sunucuda operatör olun, tek oyunculu dünyada komutları açın. |
 | `/tag` çalışmıyor | Operatör değilsiniz veya dünyada komutlar kapalı. |
 | "Önce lobi kurun" | Ana dünyada **1. Lobi → Herkesi topla** adımını yapın. |
 | "Y=300–303 boş olmalı" | Başka bir chunk'a gidip lobiyi yeniden kurun. |

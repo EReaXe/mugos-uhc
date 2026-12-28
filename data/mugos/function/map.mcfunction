@@ -8,6 +8,6 @@ execute store result storage mugos:ui view.x int 1 run scoreboard players get #x
 execute store result storage mugos:ui view.z int 1 run scoreboard players get #z mu
 execute store result storage mugos:ui view.gap int 1 run scoreboard players get #gap mu
 execute store result storage mugos:ui view.buffer int 1 run scoreboard players get #buffer mu
-data modify storage mugos:ui view.center set value "–"
-execute if score #checkCenter mu matches 1 run data modify storage mugos:ui view.center set value "✓"
+function mugos:ui/flag {k:"center",s:"checkCenter"}
+function mugos:ui/area_text
 function mugos:ui/map with storage mugos:ui view

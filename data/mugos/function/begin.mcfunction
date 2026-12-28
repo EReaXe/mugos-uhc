@@ -113,7 +113,7 @@ scoreboard players set #finished mu 0
 scoreboard players set #stage mu 0
 scoreboard players set #meet mu 0
 scoreboard players set #used mu 1
-bossbar add mugos:next {text:"mugo's uhc"}
+bossbar add mugos:next {text:"Mugo's UHC"}
 bossbar set mugos:next color yellow
 bossbar set mugos:next visible true
 bossbar set mugos:next players @a

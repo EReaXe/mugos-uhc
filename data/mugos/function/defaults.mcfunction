@@ -12,7 +12,6 @@ scoreboard players set #z mu 0
 scoreboard players set #gap mu 350
 scoreboard players set #buffer mu 0
 scoreboard players set #difficulty mu 3
-scoreboard players set #friendly mu 1
 scoreboard players set #nether mu 0
 scoreboard players set #locator mu 1
 scoreboard players set #hud mu 1

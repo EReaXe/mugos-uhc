@@ -1,1 +1,11 @@
-dialog show @s {"type":"minecraft:multi_action","title":{"text":"mugo's uhc   /   İşlem yapılamadı","color":"gold","bold":true},"pause":false,"after_action":"close","body":[{"type":"minecraft:plain_message","contents":{"text":"Katılım eksik veya fazla. Seçim ve takım sayısını kontrol edin.","color":"gray"},"width":300}],"columns":2,"actions":[{"label":{"text":"Oyuncular","color":"white"},"width":145,"action":{"type":"minecraft:run_command","command":"/trigger mu_menu set 7"}},{"label":{"text":"Yönetim","color":"white"},"width":145,"action":{"type":"minecraft:run_command","command":"/trigger mu_menu set 1"}}],"exit_action":{"label":{"text":"‹ Geri","color":"gray"},"width":160,"action":{"type":"minecraft:run_command","command":"/trigger mu_menu set 1"}}}
+execute store result storage mugos:ui view.online int 1 run scoreboard players get #online mu
+execute store result storage mugos:ui view.needed int 1 run scoreboard players get #needed mu
+execute store result storage mugos:ui view.teams int 1 run scoreboard players get #teams mu
+execute store result storage mugos:ui view.players int 1 run scoreboard players get #players mu
+scoreboard players operation #diff mu = #needed mu
+scoreboard players operation #diff mu -= #online mu
+data modify storage mugos:ui view.fix set value "eksik"
+execute if score #diff mu matches ..-1 run data modify storage mugos:ui view.fix set value "fazla"
+execute if score #diff mu matches ..-1 run scoreboard players operation #diff mu *= #neg mu
+execute store result storage mugos:ui view.diff int 1 run scoreboard players get #diff mu
+function mugos:ui/error_count_show with storage mugos:ui view

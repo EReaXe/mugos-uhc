@@ -1,0 +1,1 @@
+$data modify storage mugos:ui view.list append value {label:{text:"Komut mesajları: ",color:"white",extra:[{text:"$(feedback)",color:"$(mcfeedback)"}]},tooltip:"Kapalıyken menü tıklamalarının ve komutların yanıtları sohbette görünmez. Hatalar yine görünür.",width:150,action:{type:"minecraft:run_command",command:"/trigger mu_menu set 245"}}
