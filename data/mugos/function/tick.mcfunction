@@ -1,3 +1,4 @@
+execute unless score #active mu matches 1 as @a[tag=mu_locked] run function mugos:launch/unlock
 execute if score #active mu matches 1 in minecraft:overworld run function mugos:match
 execute if score #countdown mu matches 1.. in minecraft:overworld run function mugos:countdown/tick
 execute as @a[tag=mu_admin] at @s run function mugos:ui/listen

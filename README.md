@@ -1,6 +1,6 @@
 # Mugo's UHC
 
-24 oyuncu, 12 × 2 takım ve 90 dakika için hazırlanmış Vanilla UHC datapack'i. Oyuncu sayısı farklıysa süreleri ve harita boyutunu kendisi ayarlar.
+Varsayılan olarak 24 oyuncunun 12 ikili takım hâlinde yarıştığı Vanilla UHC datapack'i. Final 90. dakikada başlar. Son takım ayakta kalana kadar maç sürer. Oyuncu sayısı farklıysa süreleri ve harita boyutunu kendisi ayarlar.
 
 | | |
 |---|---|
@@ -45,7 +45,7 @@ G tuşuyla menüyü açın, **Yönetici paneli → Yönetici ol** düğmesine ba
 /tag @s add mu_admin
 ```
 
-İlk yöneticiden sonra komuta gerek yoktur: **Yönetici paneli → Yöneticiler** ekranında oyuncuya tıklayın, sonra **Yönetici yap** veya **Yetkiyi kaldır** düğmesine basın. Liste yalnızca çevrimiçi oyuncuları gösterir ve kendi yetkinizi kaldıramazsınız. Çevrimdışı birinin yetkisini almak için bağlanmasını bekleyin. Komutla yapmak isterseniz: `/tag OyuncuAdı add mu_admin` ve `/tag OyuncuAdı remove mu_admin`.
+İlk yöneticiden sonra komuta gerek yoktur: **Yönetici paneli → Yöneticiler** ekranında oyuncuya tıklayın, sonra **Yönetici yap** veya **Yetkiyi kaldır** düğmesine basın. Liste yalnızca çevrimiçi oyuncuları gösterir ve kendi yetkinizi kaldıramazsınız. Yetki ekranından geri döndüğünüzde seçim iptal edilir. Takım menüsünde seçtiğiniz oyuncuya yetki verilmez. Çevrimdışı birinin yetkisini almak için bağlanmasını bekleyin. Komutla yapmak isterseniz: `/tag OyuncuAdı add mu_admin` ve `/tag OyuncuAdı remove mu_admin`.
 
 Yönetici yetkisi operatörlük kalksa da silinmez. Yalnızca güvendiğiniz kişilere verin.
 
@@ -70,7 +70,7 @@ Yönetici için en kısa yol:
 
 > **Dikkat:** Maç başlarken katılımcıların envanteri, ender sandığı, XP'si ve efektleri silinir. Katılımcı olmayan herkes izleyici olur. Değer verdiğiniz bir dünyada denemeyin.
 
-İki kişiyle deneme yapabilirsiniz. Otomatik ölçek bu durumda 1'e 1 takım, 50 dakika ve 1000 blokluk harita seçer.
+İki kişiyle deneme yapabilirsiniz. Otomatik ölçek bu durumda 1'e 1 takım, 50. dakikada final ve 1000 blokluk harita seçer.
 
 ---
 
@@ -190,7 +190,7 @@ Maç başlayınca aynı panel bu ekrana dönüşür. Ayarlar ve takımlar kilitl
 | **Maçı bitir** | Maçı kazanan ilan etmeden bitirir. |
 | **Yöneticiler** | Yönetici listesi, yetki verme ve kaldırma. |
 
-PvP, daralma ve bitirme düğmeleri önce onay ister. Ekranda geçen ve kalan süre, PvP durumu, sıradaki olay, yaşayanlar ve sınır da görünür.
+PvP, daralma ve bitirme düğmeleri önce onay ister. Ekranda geçen süre ve finale kalan süre, PvP durumu, sıradaki olay, yaşayanlar ve sınır da görünür.
 
 Oyuncuların şikâyet ve yardım istekleri sohbetinize düşer. Bunları yalnızca `mu_admin` etiketi olanlar görür. Datapack kimseye otomatik ceza vermez.
 
@@ -205,7 +205,7 @@ Ayarları maç başlamadan değiştirin. Seçimleriniz sunucu yeniden başlasa d
 | Düğme | Ne yapar |
 |---|---|
 | **Otomatik ölçek** | Takım, süre ve harita boyutunu katılımcı sayısına göre seçer. |
-| **Süreler** | PvP, daralma, meetup ve maç süresi. |
+| **Süreler** | PvP, daralma, meetup ve final zamanı. |
 | **Harita ve sınır** | Merkez, genişlik ve sınır aşamaları. |
 | **Oynanış kuralları** | Zorluk, Nether ve ekran bilgileri. |
 | **Yasaklar** | Yasak eşyalar ve köylü ticareti. |
@@ -227,20 +227,20 @@ Bir sayıyı değiştirmek için ayara tıklayın, kaydırıcıyı çekin veya s
 | 73–84 | 7 |
 | 85–96 | 8 |
 
-| Takım sayısı | Maç | PvP | Daralma | Meetup |
+| Takım sayısı | Final | PvP | Daralma | Meetup |
 |---:|---:|---:|---:|---:|
 | 2–3 | 50 dk | 10. dk | 18. dk | 37. dk |
 | 4–5 | 60 dk | 13. dk | 23. dk | 47. dk |
 | 6–8 | 75 dk | 17. dk | 29. dk | 58. dk |
 | 9–12 | 90 dk | 20. dk | 35. dk | 70. dk |
 
-Harita ikili takımlarda 1000–2000 blok, daha kalabalık takımlarda 2500–4000 blok olur. Takım sayısını, takım başına oyuncuyu, genişliği, maç süresini, PvP, daralma veya meetup zamanını elle kaydederseniz otomatik ölçek kapanır. Diğer ayarlar onu etkilemez.
+Harita ikili takımlarda 1000–2000 blok, daha kalabalık takımlarda 2500–4000 blok olur. Takım sayısını, takım başına oyuncuyu, genişliği, final zamanını, PvP, daralma veya meetup zamanını elle kaydederseniz otomatik ölçek kapanır. Diğer ayarlar onu etkilemez.
 
 #### Süreler
 
 | Ayar | Varsayılan | Aralık | Anlamı |
 |---|---:|---:|---|
-| **Maç süresi** | 90 dk | 20–180 | Maçın kesin bitişi. Son daralma son 10, ani ölüm son 5 dakikada başlar. |
+| **Final zamanı** | 90 dk | 20–180 | Sınır bu dakikada durur. Son daralma finalden 10, ani ölüm 5 dakika önce başlar. |
 | **PvP açılışı** | 20. dk | 0–120 | Oyuncuların birbirine hasar verebileceği an. |
 | **Daralma başlangıcı** | 35. dk | 0–120 | Sınırın küçülmeye başladığı an. |
 | **Daralma süresi** | 45 dk | 0–120 | İlk daralmanın uzunluğu. Sığmazsa kendiliğinden kısalır. |
@@ -248,14 +248,30 @@ Harita ikili takımlarda 1000–2000 blok, daha kalabalık takımlarda 2500–40
 | **Koruma** | 30 sn | 0–120 | Başlangıçta hasar almama süresi. |
 | **Bağlantı süresi** | 300 sn | 30–900 | Oyundan düşen oyuncunun dönme süresi. |
 
+#### Meetup cezası
+
+**Maç ayarları → Süreler → Meetup cezası** ekranında aşağıdaki süreleri saniye cinsinden değiştirebilirsiniz. Otomatik ölçek bu ayarları değiştirmez.
+
+| Ayar | Varsayılan | Aralık | İşlev |
+|---|---:|---:|---|
+| İlk çıkış | 60 | 10–300 | Meetup başladığında yer altında olanlara tanınan süre |
+| Tekrar giriş | 15 | 1–120 | Yüzeye çıktıktan sonra tekrar yer altına girenlere tanınan süre |
+| 1. aşama | 30 | 1–180 | Yarım kalplik hasarın süresi |
+| 2. aşama | 30 | 1–180 | Son aşamadan önceki bir kalplik hasarın süresi |
+| 1. aralık | 5 | 1–30 | İlk aşamada iki hasar arasındaki süre |
+| 2. aralık | 3 | 1–30 | İkinci aşamada iki hasar arasındaki süre |
+| 3. aralık | 1 | 1–30 | Son aşamada iki hasar arasındaki süre |
+
+Her aşamanın ilk vuruşu aşama başlarken gelir. Varsayılan ayarlarla yer altında kalan oyuncu 60. saniyeden itibaren 5 saniyede bir yarım kalp, 90. saniyeden itibaren 3 saniyede bir 1 kalp, 120. saniyeden itibaren her saniye 1 kalp kaybeder. Yüzeye dönünce hasar durur. Sonraki girişlerde kısa süre dolunca ceza ilk aşamadan başlar.
+
 #### Harita ve sınır
 
 | Ayar | Varsayılan | Aralık | Anlamı |
 |---|---:|---:|---|
 | **Başlangıç** | 2000 | 100–50.000 | Haritanın ilk kenar uzunluğu. |
-| **Son 10 dakika** | 200 | 20–2000 | İlk daralma bittiğinde kalan alan. |
-| **Ani ölüm** | 100 | 5–1000 | Son 5 dakikaya girerken kalan alan. |
-| **Bitiş** | 1 | 1–500 | Maçın son anında kalan alan. |
+| **İlk hedef** | 200 | 20–2000 | İlk daralma bittiğinde kalan alan. |
+| **Ani ölüm** | 100 | 5–1000 | Ani ölüm başlarken kalan alan. |
+| **Final** | 1 | 1–500 | Finalde sabit kalan alan. |
 | **Merkez X**, **Merkez Z** | 0, 0 | ±29.000.000 | Haritanın merkezi. |
 | **Merkezi buraya al** | | | Durduğunuz yeri merkez yapar. |
 | **Takım mesafesi** | 350 | 1–20.000 | Takımların başlangıçları arasındaki en az mesafe. |
@@ -271,7 +287,7 @@ Bu ekranda ve **Dünya** ekranında her ayarın yanında yeşil **Açık** veya 
 | Düğme | Varsayılan | Ne yapar |
 |---|---|---|
 | **Zorluk** | Zor | Kolay, Normal ve Zor arasında geçer. |
-| **Nether** | kapalı | Kapalıyken Nether'e giren oyuncu geri gönderilir. End her zaman kapalıdır. |
+| **Nether** | kapalı | Kapalıyken Nether'e giren oyuncu geri gönderilir. Meetup başladığında Nether kapanır. End her zaman kapalıdır. |
 | **Takım yönü oku** | açık | Alt satırda en yakın takım arkadaşının yönünü gösterir. |
 | **Alt bilgi satırı** | açık | Ekranın altındaki süre, sınır ve koordinat satırı. |
 | **Ölüm mesajları** | açık | Oyunun kendi ölüm mesajları. |
@@ -311,7 +327,7 @@ Menüyü **G → Oyuncu menüsü** ile veya `/trigger uhc` yazarak açın.
 
 | Düğme | Ne yapar | Komutu |
 |---|---|---|
-| **Maç durumu** | Geçen ve kalan süre, PvP, sıradaki olay, yaşayanlar, sınır, sizin ve takımınızın öldürmeleri. | `/trigger uhc set 8` |
+| **Maç durumu** | Geçen süre ve finale kalan süre, PvP, sıradaki olay, yaşayanlar, sınır, sizin ve takımınızın öldürmeleri. | `/trigger uhc set 8` |
 | **Takımım** | Takım arkadaşlarınızın canı, öldürmeleri ve durumu. | `/trigger uhc set 2` |
 | **Takım sohbeti** | Mesajı yazıp **Gönder**'e basın. Yalnızca takımınız görür. | `/tm mesaj` |
 | **Koordinat paylaş** | Yerinizi yalnızca yaşayan takım arkadaşlarınıza gönderir. | `/trigger uhc set 3` |
@@ -344,7 +360,7 @@ Yardım konuları: **Takıldım**, **Bağlantı sorunu**, **Kural sorusu**, **Oy
 - Tek canınız var. Ölünce eşyalarınız yere düşer ve izleyici olursunuz.
 - Can kendiliğinden yenilenmez. Yemek yalnızca açlığı giderir. Altın elma ve anlık iyileştirme iksiri can verir.
 - PvP açılana kadar rakibe lav, ateş veya tuzakla da zarar vermek yasaktır.
-- Meetup başlayınca yüzeye çıkın ve merkeze ilerleyin.
+- Meetup başlayınca yüzeye çıkın ve merkeze ilerleyin. Yüzeyden 6 bloktan fazla uzaklaşırsanız uyarı alırsınız. Varsayılan olarak ilk çıkış için 60 saniyeniz, tekrar girişte 15 saniyeniz var. Hasara 30 saniye kala sohbet uyarısı gelir. Son 10 saniye ekranda sayılır. Süre dolunca kademeli hasar başlar.
 - Hile, X-Ray, minimap ve takımlar arası ittifak yasaktır.
 
 Tam liste oyundaki **Kurallar** ekranındadır.
@@ -355,7 +371,7 @@ Bulunduğunuz yerde aynı can, zırh ve eşyalarla bir karakter kalır. Rakipler
 
 - 5 dakika içinde dönerseniz karakterin yerinden, onun canıyla devam edersiniz.
 - Karakter ölürse veya süre dolarsa elenirsiniz. Eşyalar bir kez düşer.
-- Maç saati sizi beklemez.
+- Maç saati sizi beklemez. Maç başlarken yerleşme sırasında bağlantınız kesilirse maç başladığında yerinizde bir karakter kalır.
 
 ### Ölürseniz
 
@@ -374,18 +390,15 @@ Takım arkadaşınız yaşıyorsa yalnızca onu izlersiniz. Takımınız tamamen
 | 20:00 | PvP açılır | 2000 |
 | 35:00 | Sınır daralmaya başlar | 2000 → 200 |
 | 70:00 | Meetup: yüzeye çıkın, merkeze ilerleyin | 600 |
-| 80:00 | Son 10 dakika | 200 → 100 |
+| 80:00 | Son daralma | 200 → 100 |
 | 85:00 | Ani ölüm | 100 → 1 |
-| 90:00 | Maç kesin olarak biter | 1 |
+| 90:00 | Final başlar, sınır sabitlenir | 1 |
 
-Önemli olaylardan önce uyarı gelir. PvP ve maç sonu için son 10 saniye sayılır.
+Önemli olaylardan önce uyarı gelir. PvP ve final için son 10 saniye sayılır.
 
-**Kazanan nasıl belirlenir?** Tek takım kalınca maç hemen biter. Son takımlar aynı anda elenirse maç berabere biter. Süre dolarsa yaşayan takımlar sırayla şunlara göre karşılaştırılır:
+**Meetup nasıl denetlenir?** Oyun her saniye bulunduğunuz sütundaki yüzey yüksekliğini kontrol eder. Yapraklar hesaba katılmaz. Yüksek çatılar ve köprüler yüzey sayılabilir. Aynı ceza bağlantısı kesilen oyuncunun mankenine de uygulanır. Nether’deki oyuncular geri gönderilir. Orada kalan mankenlerin de ceza sayacı işler. Bağlantınız kesilip geri geldiğinizde süre baştan başlamaz.
 
-1. Toplam rakip öldürme. Ölen takım arkadaşının öldürmeleri de sayılır.
-2. Yaşayan üye sayısı.
-3. Yaşayanların toplam canı. Altın elmanın sarı kalpleri sayılmaz.
-4. Hâlâ eşitse maç berabere biter.
+**Kazanan nasıl belirlenir?** Tek takım kalınca maç hemen biter. Son takımlar aynı anda elenirse maç berabere biter. Final başladığında birden fazla takım varsa PvP açılır ve yaşayan oyuncularla mankenler parlar. Maç saati ilerler. Öldürme sayısı, oyuncu sayısı ve toplam can kazananı belirlemez.
 
 Maç sonunda MVP, en çok öldürme, en uzak öldürme, hasar, iyileşme, elmas, altın elma, ilk ölüm ve en uzun hayatta kalma istatistikleri yazılır.
 
@@ -420,7 +433,7 @@ Maç sonunda MVP, en çok öldürme, en uzak öldürme, hasar, iyileşme, elmas,
 - Saat oyun hızına bağlıdır. Sunucu yavaşlarsa maç gerçek zamanda uzar. Sunucuda kimse yoksa saat durur.
 - Oyuncu tam eşya aldığı anda düşerse son değişiklik kalan karaktere yansımayabilir.
 - Sunucu çökerse maç, dünyanın son kaydından devam eder.
-- Datapack otomatik testlerden geçti, ama kalabalık bir canlı sunucuda henüz denenmedi. Turnuvadan önce kısa bir deneme maçı yapın.
+- Geçici sunucuda 96 yapay oyuncuyla maç akışı ve 12 eşzamanlı bağlantı kesintisi test edildi. Kalabalık bir canlı sunucuda henüz denenmedi. Turnuvadan önce kısa bir deneme maçı yapın.
 
 ---
 

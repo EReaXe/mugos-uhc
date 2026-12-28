@@ -2,6 +2,8 @@ scoreboard players set #deaths mu 0
 scoreboard players set #changed mu 0
 scoreboard players set #firstClock mu -1
 scoreboard players set #beat mu 0
+execute as @a[tag=mu_alive] run function mugos:npc/phase
+scoreboard players set #beat mu 0
 scoreboard players set @a[tag=mu_alive] mu_kill 0
 scoreboard players set @a[tag=mu_alive] mu_dealt 0
 scoreboard players set @a[tag=mu_alive] mu_got 0

@@ -10,6 +10,7 @@ scoreboard players add #uid mu 0
 scoreboard objectives add mu_menu trigger
 scoreboard objectives add mu_pick trigger
 scoreboard objectives add mu_target dummy
+scoreboard objectives add mu_staff dummy
 scoreboard players add #lobby mu 0
 scoreboard players add #gen mu 0
 scoreboard players add #armed mu 0
@@ -33,6 +34,7 @@ scoreboard players set #hundred mu 100
 execute unless score #layoutVersion mu matches 1 if score #active mu matches 0 run scoreboard players set #ready mu 0
 scoreboard players set #layoutVersion mu 1
 scoreboard objectives add mu_block dummy
+scoreboard objectives add mu_depth dummy
 scoreboard objectives add mu_away dummy
 scoreboard objectives add mu_left minecraft.custom:minecraft.leave_game
 scoreboard objectives add mu_team dummy
@@ -45,6 +47,8 @@ scoreboard objectives add mu_last dummy
 scoreboard objectives add mu_npc dummy
 scoreboard objectives add mu_debt dummy
 scoreboard objectives add mu_dirty dummy
+scoreboard objectives add mu_phase dummy
+execute if score #active mu matches 1 as @a[tag=mu_alive] unless score @s mu_phase matches 0..1 run function mugos:npc/phase
 scoreboard objectives add mu_cx dummy
 scoreboard objectives add mu_cz dummy
 scoreboard objectives add mu_taken minecraft.custom:minecraft.damage_taken
@@ -76,3 +80,10 @@ execute unless score #grace mu matches 1.. run scoreboard players set #grace mu 
 scoreboard players add #feedback mu 0
 function mugos:config/feedback
 execute if score #active mu matches 0 if score #practice mu matches 1 run function mugos:config/restore_own
+execute unless score #rise mu matches 1.. run scoreboard players set #rise mu 60
+execute unless score #reenter mu matches 1.. run scoreboard players set #reenter mu 15
+execute unless score #mild mu matches 1.. run scoreboard players set #mild mu 30
+execute unless score #harder mu matches 1.. run scoreboard players set #harder mu 30
+execute unless score #hitA mu matches 1.. run scoreboard players set #hitA mu 5
+execute unless score #hitB mu matches 1.. run scoreboard players set #hitB mu 3
+execute unless score #hitC mu matches 1.. run scoreboard players set #hitC mu 1

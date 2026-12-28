@@ -31,3 +31,4 @@ scoreboard players set @s mu_last 100000
 scoreboard players set @s mu_got 0
 function mugos:npc/status
 function mugos:npc/label with storage mugos:npc label
+$execute if score $(player) mu_depth matches -999.. run scoreboard players operation @s mu_depth = $(player) mu_depth

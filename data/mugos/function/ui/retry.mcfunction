@@ -17,4 +17,5 @@ execute if score @s mu_key matches 14 run function mugos:edit_gap
 execute if score @s mu_key matches 15 run function mugos:edit_buffer
 execute if score @s mu_key matches 16 run function mugos:edit_teams
 execute if score @s mu_key matches 17 run function mugos:edit_players
+execute if score @s mu_key matches 18..24 run function mugos:ui/penalty_field {mode:"edit"}
 scoreboard players set #bad mu 0

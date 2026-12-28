@@ -2,6 +2,7 @@ execute unless score #active mu matches 1 run return 0
 execute as @a[tag=mu_alive] run function mugos:npc/snap
 function mugos:stats/sync
 function mugos:result/decide
+execute if score #cand mu matches 2.. run return 0
 execute if score #win mu matches 0 run title @a title {text:"Berabere!",color:"gold",bold:true}
 execute if score #win mu matches 1 run function mugos:names/winner1 with storage mugos:ui view
 execute if score #win mu matches 2 run function mugos:names/winner2 with storage mugos:ui view

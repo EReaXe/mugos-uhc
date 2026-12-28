@@ -14,15 +14,17 @@ execute unless score #active mu matches 1 run return 0
 gamemode spectator @a[tag=!mu_alive,gamemode=!spectator]
 execute as @a[gamemode=spectator,team=!] at @s run function mugos:watch/team
 execute as @a[tag=mu_alive,scores={mu_dirty=1}] at @s run function mugos:restrict/items
-execute if score #tick mu matches 5 as @a[tag=mu_alive] at @s run function mugos:restrict/items
-execute as @a[tag=mu_alive] at @s run function mugos:restrict/village
+execute if score #tick mu matches 5 as @a[tag=mu_alive,scores={mu_dirty=0}] run function mugos:restrict/items
+execute if score #banTrade mu matches 1 as @a[tag=mu_alive] at @s run function mugos:restrict/village
 execute as @a[tag=mu_alive] at @s if dimension minecraft:the_end run function mugos:restrict/return
 execute if score #nether mu matches 0 as @a[tag=mu_alive] at @s if dimension minecraft:the_nether run function mugos:restrict/return
+execute if score #meet mu matches 1 if score #nether mu matches 1 as @a[tag=mu_alive] at @s if dimension minecraft:the_nether run function mugos:restrict/return
 execute as @a[tag=mu_alive,scores={mu_debt=1..}] run function mugos:npc/settle
 execute as @a[tag=mu_alive] run function mugos:stats/tick
+# İki grubu dönüşümlü kaydet. Can veya envanter değişiklikleri beklemez.
 scoreboard players add #beat mu 1
-execute if score #beat mu matches 2.. run scoreboard players set @a[tag=mu_alive] mu_dirty 1
-execute if score #beat mu matches 2.. run scoreboard players set #beat mu 0
+scoreboard players operation #beat mu %= #two mu
+execute as @a[tag=mu_alive] if score @s mu_phase = #beat mu run scoreboard players set @s mu_dirty 1
 execute as @a[tag=mu_alive,scores={mu_dirty=1}] run function mugos:npc/snap
 scoreboard players add #tick mu 1
 execute if score #tick mu matches 10 if score #hud mu matches 1 if data storage mugos:hud bar.area as @a at @s run function mugos:hud/player

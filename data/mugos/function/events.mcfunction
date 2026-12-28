@@ -23,4 +23,4 @@ scoreboard players operation #until mu = #limitSec mu
 scoreboard players operation #until mu -= #sec mu
 execute if score #until mu matches 60 run function mugos:messages/last
 execute if score #until mu matches 1..10 run title @a title [{text:"Final  ",color:"red"},{score:{name:"#until",objective:"mu"}}]
-execute if score #until mu matches ..0 run function mugos:finish
+execute if score #until mu matches 0 run function mugos:tournament/final

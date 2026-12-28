@@ -3,7 +3,7 @@ scoreboard players operation #next mu = #limitSec mu
 data modify storage mugos:hud time.event set value "Final"
 execute if score #suddenSec mu > #sec mu if score #suddenSec mu <= #next mu run data modify storage mugos:hud time.event set value "Ani ölüm"
 execute if score #suddenSec mu > #sec mu run scoreboard players operation #next mu < #suddenSec mu
-execute if score #midSec mu > #sec mu if score #midSec mu <= #next mu run data modify storage mugos:hud time.event set value "Son 10 dakika"
+execute if score #midSec mu > #sec mu if score #midSec mu <= #next mu run data modify storage mugos:hud time.event set value "Son daralma"
 execute if score #midSec mu > #sec mu run scoreboard players operation #next mu < #midSec mu
 execute if score #meetupSec mu > #sec mu if score #meetupSec mu <= #next mu run data modify storage mugos:hud time.event set value "Meetup"
 execute if score #meetupSec mu > #sec mu run scoreboard players operation #next mu < #meetupSec mu
@@ -16,6 +16,9 @@ execute if score #shield mu > #sec mu run scoreboard players operation #next mu 
 scoreboard players operation #next mu -= #sec mu
 scoreboard players operation #remain mu = #limitSec mu
 scoreboard players operation #remain mu -= #sec mu
+execute if score #sec mu >= #limitSec mu run scoreboard players set #remain mu 0
+execute if score #sec mu >= #limitSec mu run scoreboard players set #next mu 0
+execute if score #sec mu >= #limitSec mu run data modify storage mugos:hud time.event set value "Final sürüyor"
 scoreboard players operation #nextm mu = #next mu
 scoreboard players operation #nextm mu /= #sixty mu
 scoreboard players operation #nexts mu = #next mu

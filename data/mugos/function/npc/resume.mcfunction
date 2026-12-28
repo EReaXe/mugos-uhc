@@ -15,3 +15,4 @@ scoreboard players operation #h mu += #a mu
 $scoreboard players operation #h mu -= @e[type=minecraft:mannequin,tag=mu_npc,scores={mu_id=$(id)},limit=1] mu_real
 scoreboard players set @s mu_debt 0
 execute if score #h mu matches 1.. run scoreboard players operation @s mu_debt = #h mu
+$execute if score @e[type=minecraft:mannequin,tag=mu_npc,scores={mu_id=$(id)},limit=1] mu_depth matches -999.. run scoreboard players operation @s mu_depth = @e[type=minecraft:mannequin,tag=mu_npc,scores={mu_id=$(id)},limit=1] mu_depth

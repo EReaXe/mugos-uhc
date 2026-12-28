@@ -1,6 +1,6 @@
 # Live match data for the admin and player pages.
 data modify storage mugos:ui view.clock set value "00:00"
-data modify storage mugos:ui view.remain set value "--:--"
+data modify storage mugos:ui view.remain set value "Finale --:-- kaldı"
 data modify storage mugos:ui view.event set value "Başlangıç"
 data modify storage mugos:ui view.next set value "00:00"
 execute if data storage mugos:hud time.remainsz run function mugos:ui/match_time with storage mugos:hud time

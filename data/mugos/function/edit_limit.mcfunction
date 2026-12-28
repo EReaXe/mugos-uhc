@@ -1,6 +1,6 @@
 execute if score #active mu matches 1 run return run function mugos:live
 scoreboard players set @s mu_key 5
-data modify storage mugos:ui form set value {"title":"Maç süresi","help":"Maçın kesin bitiş dakikası. Ani ölüm son 5 dakikada, son daralma son 10 dakikada başlar.","min":20,"max":180,"def":90,"back":9,"unit":"dk","note":""}
+data modify storage mugos:ui form set value {"title":"Final zamanı","help":"Sınırın duracağı dakika. Son takım kalana kadar maç devam eder.","min":20,"max":180,"def":90,"back":9,"unit":"dk","note":""}
 execute if score #auto mu matches 1 run data modify storage mugos:ui form.note set value "\nOtomatik ölçek bu değeri oyuncu sayısına göre seçiyor. Kaydederseniz otomatik ölçek kapanır."
 scoreboard players operation #init mu = #limit mu
 execute store result storage mugos:ui form.value int 1 run scoreboard players get #init mu

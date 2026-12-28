@@ -1,6 +1,6 @@
 execute if score #active mu matches 1 run return run function mugos:live
 scoreboard players set @s mu_key 6
-data modify storage mugos:ui form set value {"title":"Meetup","help":"Herkesin yüzeye çıkıp merkeze yürüyeceği dakika.","min":0,"max":175,"def":70,"back":9,"unit":"dk","note":""}
+data modify storage mugos:ui form set value {"title":"Meetup","help":"Nether kapanır ve yüzeye çıkma süresi başlar. Süreleri Meetup cezası ekranından ayarla.","min":0,"max":175,"def":70,"back":9,"unit":"dk","note":""}
 execute if score #auto mu matches 1 run data modify storage mugos:ui form.note set value "\nOtomatik ölçek bu değeri oyuncu sayısına göre seçiyor. Kaydederseniz otomatik ölçek kapanır."
 scoreboard players operation #init mu = #meetup mu
 execute store result storage mugos:ui form.value int 1 run scoreboard players get #init mu

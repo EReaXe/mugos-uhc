@@ -1,3 +1,4 @@
+scoreboard players reset @s mu_rep
 data modify storage mugos:ui rep.list set value []
 tag @s add mu_sender
 execute as @a[tag=!mu_sender] at @s run function mugos:player/report_row

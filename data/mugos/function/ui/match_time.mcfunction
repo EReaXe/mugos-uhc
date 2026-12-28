@@ -1,4 +1,6 @@
 $data modify storage mugos:ui view.clock set value "$(secmz)$(secm):$(secsz)$(secs)"
-$data modify storage mugos:ui view.remain set value "$(remainmz)$(remainm):$(remainsz)$(remains)"
+$data modify storage mugos:ui view.remain set value "Finale $(remainmz)$(remainm):$(remainsz)$(remains) kaldı"
 $data modify storage mugos:ui view.event set value "$(event)"
-$data modify storage mugos:ui view.next set value "$(nextmz)$(nextm):$(nextsz)$(nexts)"
+$data modify storage mugos:ui view.next set value "$(nextmz)$(nextm):$(nextsz)$(nexts) sonra"
+execute if score #sec mu >= #limitSec mu run data modify storage mugos:ui view.remain set value "Son takım kazanır"
+execute if score #sec mu >= #limitSec mu run data modify storage mugos:ui view.next set value ""

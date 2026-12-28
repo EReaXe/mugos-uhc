@@ -50,12 +50,12 @@ execute unless score #ok mu matches 1 run return run function mugos:ui/error_wor
 function mugos:config/derive
 scoreboard players operation #lastTen mu = #limit mu
 scoreboard players remove #lastTen mu 10
-execute if score #delay mu >= #lastTen mu run return run function mugos:ui/error_plan {why:"Daralma, maçın son 10 dakikasından önce başlamalı.",fix:9}
-execute if score #meetup mu >= #limit mu run return run function mugos:ui/error_plan {why:"Meetup, maç bitmeden önce olmalı.",fix:9}
-execute if score #pvp mu >= #limit mu run return run function mugos:ui/error_plan {why:"PvP, maç bitmeden önce açılmalı.",fix:9}
-execute if score #width mu <= #mid mu run return run function mugos:ui/error_plan {why:"İlk genişlik, son 10 dakika genişliğinden büyük olmalı.",fix:10}
-execute if score #final mu > #late mu run return run function mugos:ui/error_plan {why:"Bitiş genişliği, ani ölüm genişliğinden büyük olamaz.",fix:10}
-execute if score #late mu > #mid mu run return run function mugos:ui/error_plan {why:"Ani ölüm genişliği, son 10 dakika genişliğinden büyük olamaz.",fix:10}
+execute if score #delay mu >= #lastTen mu run return run function mugos:ui/error_plan {why:"Daralma, finalden en az 11 dakika önce başlamalı.",fix:9}
+execute if score #meetup mu >= #limit mu run return run function mugos:ui/error_plan {why:"Meetup, finalden önce olmalı.",fix:9}
+execute if score #pvp mu >= #limit mu run return run function mugos:ui/error_plan {why:"PvP, finalden önce açılmalı.",fix:9}
+execute if score #width mu <= #mid mu run return run function mugos:ui/error_plan {why:"İlk genişlik, ilk daralma hedefinden büyük olmalı.",fix:10}
+execute if score #final mu > #late mu run return run function mugos:ui/error_plan {why:"Final genişliği, ani ölüm genişliğinden büyük olamaz.",fix:10}
+execute if score #late mu > #mid mu run return run function mugos:ui/error_plan {why:"Ani ölüm genişliği, ilk daralma hedefinden büyük olamaz.",fix:10}
 function mugos:gen/validate
 execute unless score #ready mu matches 1 run return run function mugos:gen/arm
 execute unless score #launch mu matches 1 run return run function mugos:countdown/start

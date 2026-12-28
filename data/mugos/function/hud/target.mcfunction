@@ -1,4 +1,3 @@
-tag @a[tag=mu_pointer] remove mu_pointer
 tag @s add mu_self
 execute if entity @s[team=mu1] run tag @a[team=mu1,tag=mu_alive,tag=!mu_self,distance=0..,sort=nearest,limit=1] add mu_pointer
 execute if entity @s[team=mu2] run tag @a[team=mu2,tag=mu_alive,tag=!mu_self,distance=0..,sort=nearest,limit=1] add mu_pointer

@@ -13,7 +13,6 @@ execute if score #win mu matches 10 run tellraw @a [{text:"Kazanan  ",color:"yel
 execute if score #win mu matches 11 run tellraw @a [{text:"Kazanan  ",color:"yellow"},{storage:"mugos:ui",nbt:"view.t11",interpret:true,color:"white",bold:true}]
 execute if score #win mu matches 12 run tellraw @a [{text:"Kazanan  ",color:"yellow"},{storage:"mugos:ui",nbt:"view.t12",interpret:true,color:"white",bold:true}]
 tellraw @a [{text:"Gerekçe  ",color:"yellow"},{storage:"mugos:game",nbt:"result.reason",interpret:true,color:"white"}]
-execute if data storage mugos:game result.leaders[0] run tellraw @a [{text:"Lider takımlar  ",color:"yellow"},{storage:"mugos:game",nbt:"result.leaders[]",interpret:true,separator:", ",color:"white"}]
 function mugos:result/category {key:"mvp",obj:"mu_mvp",sign:1,div:1000000,kind:"int",label:"MVP",unit:"öldürme"}
 function mugos:result/category {key:"kill",obj:"mu_kill",sign:1,div:1,kind:"int",label:"En fazla öldürme",unit:""}
 function mugos:result/category {key:"far",obj:"mu_far",sign:1,div:1,kind:"tenth",label:"En uzak öldürme",unit:"blok"}

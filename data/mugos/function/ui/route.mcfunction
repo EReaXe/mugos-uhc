@@ -100,3 +100,11 @@ execute if score @s mu_menu matches 224 run return run function mugos:config/tog
 execute if score @s mu_menu matches 225 run return run function mugos:config/toggle_ban {key:"banTrade"}
 execute if score @s mu_menu matches 226 run return run function mugos:config/toggle_ban {key:"banMace"}
 execute if score @s mu_menu matches 230 run return run function mugos:ui/default
+execute if score @s mu_menu matches 310 run return run function mugos:ui/penalties
+execute if score @s mu_menu matches 311 run return run function mugos:ui/penalty_open {key:18}
+execute if score @s mu_menu matches 312 run return run function mugos:ui/penalty_open {key:19}
+execute if score @s mu_menu matches 313 run return run function mugos:ui/penalty_open {key:20}
+execute if score @s mu_menu matches 314 run return run function mugos:ui/penalty_open {key:21}
+execute if score @s mu_menu matches 315 run return run function mugos:ui/penalty_open {key:22}
+execute if score @s mu_menu matches 316 run return run function mugos:ui/penalty_open {key:23}
+execute if score @s mu_menu matches 317 run return run function mugos:ui/penalty_open {key:24}

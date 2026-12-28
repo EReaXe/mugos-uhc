@@ -1,3 +1,5 @@
+execute unless score @s mu_rep matches 1.. run return run function mugos:player/notice {mctext:"yellow",text:"Önce şikâyet edeceğin başka bir oyuncuyu seç."}
+execute if score @s mu_rep = @s mu_id run return run function mugos:player/notice {mctext:"yellow",text:"Önce şikâyet edeceğin başka bir oyuncuyu seç."}
 scoreboard players set #free mu 1
 execute store result score #time mu run time query gametime
 scoreboard players operation #since mu = #time mu
@@ -15,6 +17,7 @@ tag @a remove mu_target_tag
 execute store result storage mugos:ui rep.id int 1 run scoreboard players get @s mu_rep
 function mugos:player/report_mark with storage mugos:ui rep
 execute unless entity @a[tag=mu_target_tag] run return run function mugos:player/notice {mctext:"yellow",text:"Bu oyuncu artık çevrimiçi değil."}
+scoreboard players reset @s mu_rep
 tag @s add mu_sender
 tellraw @a[tag=mu_admin] [{text:"[Şikâyet] ",color:"red",bold:true},{selector:"@a[tag=mu_sender,limit=1]",bold:false},{text:" → ",color:"gray",bold:false},{selector:"@a[tag=mu_target_tag,limit=1]",bold:false},{text:"  ",bold:false},{storage:"mugos:ui",nbt:"rep.reason",interpret:true,color:"yellow",bold:false}]
 tag @s remove mu_sender

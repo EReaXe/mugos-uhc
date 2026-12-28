@@ -42,3 +42,10 @@ scoreboard players set #checkCenter mu 1
 scoreboard players set #profile mu 91
 scoreboard players set #init mu 1
 scoreboard players set #pending mu 0
+scoreboard players set #rise mu 60
+scoreboard players set #reenter mu 15
+scoreboard players set #mild mu 30
+scoreboard players set #harder mu 30
+scoreboard players set #hitA mu 5
+scoreboard players set #hitB mu 3
+scoreboard players set #hitC mu 1
