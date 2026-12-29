@@ -1,5 +1,5 @@
 execute unless score #hud mu matches 1 run return 0
-execute store result score #size mu run worldborder get
+function mugos:hud/bounds
 scoreboard players operation #p mu = #pvpSec mu
 scoreboard players operation #b mu = #delaySec mu
 execute if score #shrinking mu matches 1 run scoreboard players operation #b mu = #endSec mu

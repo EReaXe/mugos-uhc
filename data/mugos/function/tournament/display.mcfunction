@@ -49,11 +49,11 @@ execute if score #remainm mu matches ..9 run data modify storage mugos:hud time.
 execute store result storage mugos:hud time.remains int 1 run scoreboard players get #remains mu
 data modify storage mugos:hud time.remainsz set value ""
 execute if score #remains mu matches ..9 run data modify storage mugos:hud time.remainsz set value "0"
-bossbar set mugos:next players @a
-execute store result bossbar mugos:next max run scoreboard players get #limitSec mu
-execute store result bossbar mugos:next value run scoreboard players get #remain mu
+execute if score #boss mu matches 1 run bossbar set mugos:next players @a
+execute if score #boss mu matches 1 store result bossbar mugos:next max run scoreboard players get #limitSec mu
+execute if score #boss mu matches 1 store result bossbar mugos:next value run scoreboard players get #remain mu
 execute store result score #size mu run worldborder get
 scoreboard players operation #radius mu = #size mu
 scoreboard players operation #radius mu /= #two mu
-function mugos:tournament/banner with storage mugos:hud time
+execute if score #boss mu matches 1 run function mugos:tournament/banner with storage mugos:hud time
 function mugos:hud/update

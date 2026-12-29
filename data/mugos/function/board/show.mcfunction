@@ -88,8 +88,5 @@ scoreboard players set b.6 mu_b9 14
 scoreboard players set b.6 mu_b10 14
 scoreboard players set b.6 mu_b11 14
 scoreboard players set b.6 mu_b12 14
-scoreboard objectives modify mu_hp rendertype integer
-scoreboard objectives setdisplay list mu_hp
-scoreboard objectives setdisplay below_name mu_hp
 scoreboard objectives setdisplay sidebar mu_b0
 function mugos:board/slots with storage mugos:ui view

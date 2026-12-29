@@ -19,5 +19,8 @@ scoreboard players operation #dx mu /= #ten mu
 scoreboard players operation #dx mu -= #buffer mu
 execute if score #dx mu matches ..-1 run return 0
 execute if score #dx mu matches 0 run scoreboard players set #dx mu 1
-execute store result storage mugos:npc edge.amount int 1 run scoreboard players get #dx mu
-function mugos:npc/burn with storage mugos:npc edge
+# Sınır hasarı PvP korumasından ve son saldırgandan bağımsızdır.
+scoreboard players set #byPlayer mu 0
+scoreboard players operation #lost mu = #dx mu
+scoreboard players operation #lost mu *= #hundred mu
+function mugos:npc/apply

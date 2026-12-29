@@ -1,3 +1,4 @@
+execute unless score #sidebar mu matches 1 run return 0
 data modify storage mugos:board v set from storage mugos:hud time
 data modify storage mugos:board v.pvp set value "kapalı"
 execute if score #combat mu matches 1 run data modify storage mugos:board v.pvp set value "açık"

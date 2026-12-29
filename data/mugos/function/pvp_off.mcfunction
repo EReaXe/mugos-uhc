@@ -1,6 +1,7 @@
 execute unless score #active mu matches 1 run return 0
 scoreboard players set #combat mu 0
 gamerule pvp false
+execute as @e[type=minecraft:mannequin,tag=mu_npc] run data merge entity @s {Invulnerable:1b}
 title @a title {text:"PvP kapalı!",color:"green"}
 team modify mu1 friendlyFire false
 team modify mu2 friendlyFire false

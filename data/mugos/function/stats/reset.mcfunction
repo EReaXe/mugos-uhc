@@ -23,4 +23,3 @@ advancement revoke @a only mugos:inventory
 advancement revoke @a only mugos:killed
 advancement revoke @a only mugos:hurt
 advancement revoke @a only mugos:hit_npc
-execute as @a run scoreboard players display numberformat @s mu_hp

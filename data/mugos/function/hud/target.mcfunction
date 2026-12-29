@@ -13,6 +13,9 @@ execute if entity @s[team=mu11] run tag @a[team=mu11,tag=mu_alive,tag=!mu_self,d
 execute if entity @s[team=mu12] run tag @a[team=mu12,tag=mu_alive,tag=!mu_self,distance=0..,sort=nearest,limit=1] add mu_pointer
 tag @s remove mu_self
 execute unless entity @a[tag=mu_pointer] run return 0
+data modify storage mugos:hud bar.heart set value " ❤"
+execute if entity @a[tag=mu_pointer,scores={mu_hp=7..14}] run data modify storage mugos:hud bar.mcHealth set value "yellow"
+execute if entity @a[tag=mu_pointer,scores={mu_hp=..6}] run data modify storage mugos:hud bar.mcHealth set value "red"
 execute store result score #look mu run data get entity @s Rotation[0]
 execute summon minecraft:marker run function mugos:hud/bearing
 scoreboard players operation #angle mu -= #look mu

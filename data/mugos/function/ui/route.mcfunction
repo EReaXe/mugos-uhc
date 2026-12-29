@@ -46,6 +46,8 @@ execute if score @s mu_menu matches 150 run return run function mugos:edit_diffi
 execute if score @s mu_menu matches 152 run return run function mugos:toggle_nether
 execute if score @s mu_menu matches 153 run return run function mugos:toggle_locator
 execute if score @s mu_menu matches 154 run return run function mugos:toggle_hud
+execute if score @s mu_menu matches 320 run return run function mugos:config/toggle_display {key:"sidebar"}
+execute if score @s mu_menu matches 321 run return run function mugos:config/toggle_display {key:"boss"}
 execute if score @s mu_menu matches 155 run return run function mugos:toggle_death
 execute if score @s mu_menu matches 156 run return run function mugos:toggle_adv
 execute if score @s mu_menu matches 157 run return run function mugos:edit_teams
@@ -103,8 +105,3 @@ execute if score @s mu_menu matches 230 run return run function mugos:ui/default
 execute if score @s mu_menu matches 310 run return run function mugos:ui/penalties
 execute if score @s mu_menu matches 311 run return run function mugos:ui/penalty_open {key:18}
 execute if score @s mu_menu matches 312 run return run function mugos:ui/penalty_open {key:19}
-execute if score @s mu_menu matches 313 run return run function mugos:ui/penalty_open {key:20}
-execute if score @s mu_menu matches 314 run return run function mugos:ui/penalty_open {key:21}
-execute if score @s mu_menu matches 315 run return run function mugos:ui/penalty_open {key:22}
-execute if score @s mu_menu matches 316 run return run function mugos:ui/penalty_open {key:23}
-execute if score @s mu_menu matches 317 run return run function mugos:ui/penalty_open {key:24}

@@ -15,4 +15,4 @@ execute if score @s mu_key matches 14 run return run function mugos:set_gap {v:3
 execute if score @s mu_key matches 15 run return run function mugos:set_buffer {v:0}
 execute if score @s mu_key matches 16 run return run function mugos:set_teams {v:12}
 execute if score @s mu_key matches 17 run return run function mugos:set_players {v:2}
-execute if score @s mu_key matches 18..24 run return run function mugos:ui/penalty_field {mode:"default"}
+execute if score @s mu_key matches 18..19 run return run function mugos:ui/penalty_field {mode:"default"}

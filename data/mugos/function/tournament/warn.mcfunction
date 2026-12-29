@@ -1,4 +1,4 @@
-execute if score @s mu_depth matches -30 run tellraw @s {text:"Yüzeye çık! Hasara son 30 saniye.",color:"gold"}
+execute if score @s mu_depth matches -30 run tellraw @s {text:"Yüzeye çık! Parlamaya son 30 saniye.",color:"gold"}
 execute unless score @s mu_depth matches -10..-1 run return 0
 scoreboard players set #warning mu 0
 scoreboard players operation #warning mu -= @s mu_depth

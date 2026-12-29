@@ -56,6 +56,9 @@ scoreboard objectives add mu_tlast dummy
 scoreboard objectives add mu_got dummy
 scoreboard objectives add mu_dealt dummy
 scoreboard objectives add mu_kill dummy
+scoreboard objectives add mu_tab dummy
+scoreboard players add #sidebar mu 0
+scoreboard players add #boss mu 0
 scoreboard objectives add mu_heal dummy
 scoreboard objectives add mu_dia1 minecraft.mined:minecraft.diamond_ore
 scoreboard objectives add mu_dia2 minecraft.mined:minecraft.deepslate_diamond_ore
@@ -82,8 +85,3 @@ function mugos:config/feedback
 execute if score #active mu matches 0 if score #practice mu matches 1 run function mugos:config/restore_own
 execute unless score #rise mu matches 1.. run scoreboard players set #rise mu 60
 execute unless score #reenter mu matches 1.. run scoreboard players set #reenter mu 15
-execute unless score #mild mu matches 1.. run scoreboard players set #mild mu 30
-execute unless score #harder mu matches 1.. run scoreboard players set #harder mu 30
-execute unless score #hitA mu matches 1.. run scoreboard players set #hitA mu 5
-execute unless score #hitB mu matches 1.. run scoreboard players set #hitB mu 3
-execute unless score #hitC mu matches 1.. run scoreboard players set #hitC mu 1

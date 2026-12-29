@@ -114,10 +114,10 @@ scoreboard players set #stage mu 0
 scoreboard players set #meet mu 0
 scoreboard players reset @a mu_depth
 scoreboard players set #used mu 1
-bossbar add mugos:next {text:"Mugo's UHC"}
-bossbar set mugos:next color yellow
-bossbar set mugos:next visible true
-bossbar set mugos:next players @a
+execute if score #boss mu matches 1 run bossbar add mugos:next {text:"Mugo's UHC"}
+execute if score #boss mu matches 1 run bossbar set mugos:next color yellow
+execute if score #boss mu matches 1 run bossbar set mugos:next visible true
+execute if score #boss mu matches 1 run bossbar set mugos:next players @a
 scoreboard players set #shrinking mu 0
 scoreboard players set #combat mu 0
 scoreboard players operation #left mu = #teams mu
@@ -126,7 +126,12 @@ scoreboard players operation #oldLeft mu = #teams mu
 function mugos:stats/reset
 # Yerleşme sırasında ayrılan oyuncu için de başlangıç kaydı gerekli.
 execute as @a[tag=mu_alive] run function mugos:npc/snap
-function mugos:board/show
+function mugos:board/hide
+scoreboard players reset * mu_tab
+scoreboard players set @a[tag=mu_alive] mu_tab 0
+execute as @a[tag=mu_alive] run function mugos:board/tab {kills:0}
+scoreboard objectives setdisplay list mu_tab
+execute if score #sidebar mu matches 1 run function mugos:board/show
 execute as @a[tag=mu_alive] run function mugos:launch/lock
 title @a title {text:"Hazır olun",color:"gold"}
 scoreboard players set #settle mu 1

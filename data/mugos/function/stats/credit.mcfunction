@@ -1,5 +1,7 @@
 execute unless score @s mu_round = #round mu run return 0
 scoreboard players add @s mu_kill 1
+execute if entity @s[tag=mu_alive] store result storage mugos:board tab.kills int 1 run scoreboard players operation @s mu_tab = @s mu_kill
+execute if entity @s[tag=mu_alive] run function mugos:board/tab with storage mugos:board tab
 execute store result score #m0 mu run data get entity @s Pos[0] 10
 scoreboard players operation #m0 mu -= #k0 mu
 scoreboard players operation #m0 mu *= #m0 mu

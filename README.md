@@ -256,13 +256,8 @@ Harita ikili takımlarda 1000–2000 blok, daha kalabalık takımlarda 2500–40
 |---|---:|---:|---|
 | İlk çıkış | 60 | 10–300 | Meetup başladığında yer altında olanlara tanınan süre |
 | Tekrar giriş | 15 | 1–120 | Yüzeye çıktıktan sonra tekrar yer altına girenlere tanınan süre |
-| 1. aşama | 30 | 1–180 | Yarım kalplik hasarın süresi |
-| 2. aşama | 30 | 1–180 | Son aşamadan önceki bir kalplik hasarın süresi |
-| 1. aralık | 5 | 1–30 | İlk aşamada iki hasar arasındaki süre |
-| 2. aralık | 3 | 1–30 | İkinci aşamada iki hasar arasındaki süre |
-| 3. aralık | 1 | 1–30 | Son aşamada iki hasar arasındaki süre |
 
-Her aşamanın ilk vuruşu aşama başlarken gelir. Varsayılan ayarlarla yer altında kalan oyuncu 60. saniyeden itibaren 5 saniyede bir yarım kalp, 90. saniyeden itibaren 3 saniyede bir 1 kalp, 120. saniyeden itibaren her saniye 1 kalp kaybeder. Yüzeye dönünce hasar durur. Sonraki girişlerde kısa süre dolunca ceza ilk aşamadan başlar.
+Süre dolunca yüzeye dönene kadar parlarsınız. Rakipler sizi blokların arkasından görebilir. Meetup cezası can götürmez. Finalde herkes parlamaya devam eder.
 
 #### Harita ve sınır
 
@@ -288,8 +283,10 @@ Bu ekranda ve **Dünya** ekranında her ayarın yanında yeşil **Açık** veya 
 |---|---|---|
 | **Zorluk** | Zor | Kolay, Normal ve Zor arasında geçer. |
 | **Nether** | kapalı | Kapalıyken Nether'e giren oyuncu geri gönderilir. Meetup başladığında Nether kapanır. End her zaman kapalıdır. |
-| **Takım yönü oku** | açık | Alt satırda en yakın takım arkadaşının yönünü gösterir. |
-| **Alt bilgi satırı** | açık | Ekranın altındaki süre, sınır ve koordinat satırı. |
+| **Takım yönü oku** | açık | Alt satırda aynı boyuttaki en yakın yaşayan takım arkadaşınızın yönünü, adını ve canını gösterir. |
+| **Alt satır** | açık | Maç süresini, sayaçları, sınırı ve koordinatları gösterir (actionbar). |
+| **Skor tablosu** | kapalı | Sağda maç ve takım bilgilerini gösterir (scoreboard). |
+| **Üst çubuk** | kapalı | Maç süresini ve sıradaki olaya kalan zamanı gösterir (bossbar). |
 | **Ölüm mesajları** | açık | Oyunun kendi ölüm mesajları. |
 | **Gelişim mesajları** | açık | Kazanılan gelişimler sohbette görünür. |
 
@@ -297,7 +294,7 @@ Takım arkadaşları birbirine hiçbir zaman hasar veremez, PvP açıkken de. Bu
 
 #### Yasaklar
 
-Hepsi varsayılan olarak yasaktır: **Büyülü altın elma**, **Ölümsüzlük totemi**, **Yenilenme iksiri**, **Yenilenme güveci**, **Köylü ticareti** ve **Gürz**. Tıklayarak **Yasak** ve **Serbest** arasında geçirin. Yasak eşya envanterden silinir ve oyuncuya nedeni yazılır. Normal altın elma ve anlık iyileştirme iksiri her zaman serbesttir.
+Hepsi varsayılan olarak serbesttir: **Büyülü altın elma**, **Ölümsüzlük totemi**, **Yenilenme iksiri**, **Yenilenme güveci**, **Köylü ticareti** ve **Gürz**. Tıklayarak **Yasak** ve **Serbest** arasında geçirin. Yasak eşya envanterden silinir ve oyuncuya nedeni yazılır. Normal altın elma ve anlık iyileştirme iksiri her zaman serbesttir.
 
 #### Dünya
 
@@ -346,12 +343,18 @@ Yardım konuları: **Takıldım**, **Bağlantı sorunu**, **Kural sorusu**, **Oy
 
 ### Ekranda ne görünür
 
+Maçtan önce **Maç ayarları → Oynanış kuralları** bölümünden üç göstergeyi ayrı ayrı açıp kapatabilirsiniz. Varsayılan olarak yalnızca alt satır açıktır.
+
 | Yer | Bilgi |
 |---|---|
 | Üstteki çubuk | Yaklaşan olay ve kalan süresi |
 | Sağdaki tablo | Süre, PvP durumu, yaşayan oyuncu ve takım sayısı, sınır, sıradaki olay, takım öldürmesi, takım arkadaşlarının canı |
-| Alt satır | `T` kalan takım, PvP ve alan sayacı, sınır genişliği, `XYZ` koordinatınız ve takım arkadaşınızın yönünü gösteren ok |
-| TAB listesi ve isim altı | Oyuncuların canı. Elenenlerde ✖ görünür. |
+| Alt satır | Maç süresi, PvP ve alan sayacı, sınır genişliği, `XYZ` koordinatınız ve takım yönü bilgisi |
+| TAB listesi | `⚔ 2` oyuncunun iki rakip elediğini, `✖ Elendi` maçtan elendiğini gösterir. |
+
+Oyuncuların canı TAB listesinde, isimlerinin altında veya bağlantısı kopan oyuncunun mankeninde görünmez. Takım yönü oku açıksa `↗ Bora ❤16` gibi bir gösterge görürsünüz. Çok yakındayken ok yerine `◆` çıkar. Uygun takım arkadaşı yoksa bu bölüm gizlenir. Can göstergesi 15 ve üstünde yeşil, 7–14 arasında sarı, 6 ve altında kırmızıdır.
+
+Ana dünyada sınıra 20 blok veya daha az kaldığında alan bilgisi ve sınır genişliği kırmızıya döner. Alan 200 bloktan dar olduğunda uyarı mesafesi genişliğin %10’una iner. Sınırın dışında uyarı devam eder.
 
 `±500` yazıyorsa sınır, merkezden her yöne 500 blok uzaktadır. 20 can puanı 10 kalptir.
 
@@ -360,14 +363,14 @@ Yardım konuları: **Takıldım**, **Bağlantı sorunu**, **Kural sorusu**, **Oy
 - Tek canınız var. Ölünce eşyalarınız yere düşer ve izleyici olursunuz.
 - Can kendiliğinden yenilenmez. Yemek yalnızca açlığı giderir. Altın elma ve anlık iyileştirme iksiri can verir.
 - PvP açılana kadar rakibe lav, ateş veya tuzakla da zarar vermek yasaktır.
-- Meetup başlayınca yüzeye çıkın ve merkeze ilerleyin. Yüzeyden 6 bloktan fazla uzaklaşırsanız uyarı alırsınız. Varsayılan olarak ilk çıkış için 60 saniyeniz, tekrar girişte 15 saniyeniz var. Hasara 30 saniye kala sohbet uyarısı gelir. Son 10 saniye ekranda sayılır. Süre dolunca kademeli hasar başlar.
+- Meetup başlayınca yüzeye çıkın ve merkeze ilerleyin. Yüzeyden 6 bloktan fazla uzaklaşırsanız uyarı alırsınız. Varsayılan olarak ilk çıkış için 60 saniyeniz, tekrar girişte 15 saniyeniz var. Parlamaya 30 saniye kala sohbet uyarısı gelir. Son 10 saniye ekranda sayılır. Süre dolunca yüzeye dönene kadar parlarsınız.
 - Hile, X-Ray, minimap ve takımlar arası ittifak yasaktır.
 
 Tam liste oyundaki **Kurallar** ekranındadır.
 
 ### Oyundan düşerseniz
 
-Bulunduğunuz yerde aynı can, zırh ve eşyalarla bir karakter kalır. Rakipler ve sınır ona hasar verebilir.
+Bulunduğunuz yerde aynı can, zırh ve eşyalarla bir karakter kalır. Karakter darbelerle geri tepmez. Yalnızca alan dışında kalan karaktere sınır hasarı ve PvP açıkken rakiplerin saldırıları can kaybettirir. Takım arkadaşları, yaratıklar ve çevre hasarı canını azaltmaz.
 
 - 5 dakika içinde dönerseniz karakterin yerinden, onun canıyla devam edersiniz.
 - Karakter ölürse veya süre dolarsa elenirsiniz. Eşyalar bir kez düşer.

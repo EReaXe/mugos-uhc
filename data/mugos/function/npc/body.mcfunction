@@ -1,8 +1,8 @@
-data merge entity @s {Tags:["mu_npc"],hide_description:1b,CustomNameVisible:1b,Invulnerable:0b,attributes:[{id:"minecraft:max_health",base:1024d}]}
+data merge entity @s {Tags:["mu_npc"],hide_description:1b,CustomNameVisible:1b,Invulnerable:1b,immovable:1b,attributes:[{id:"minecraft:max_health",base:1024d},{id:"minecraft:knockback_resistance",base:1d},{id:"minecraft:explosion_knockback_resistance",base:1d}]}
 $data modify entity @s profile set value {name:"$(player)"}
 data modify entity @s Health set value 1000f
 data modify entity @s Rotation set from storage mugos:npc body.Rotation
-data modify entity @s Motion set from storage mugos:npc body.Motion
+execute if score #combat mu matches 1 run data merge entity @s {Invulnerable:0b}
 data modify entity @s Fire set from storage mugos:npc body.Fire
 data modify entity @s equipment set from storage mugos:npc body.equipment
 data modify entity @s equipment.mainhand set from storage mugos:npc body.SelectedItem

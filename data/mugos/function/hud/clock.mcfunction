@@ -1,3 +1,4 @@
+$data modify storage mugos:hud bar.clock set value "$(secmz)$(secm):$(secsz)$(secs)"
 $data modify storage mugos:hud bar.pvp set value "PvP $(pmz)$(pm):$(psz)$(ps)"
 execute if score #combat mu matches 1 run data modify storage mugos:hud bar.pvp set value "PvP açık"
 execute if score #combat mu matches 0 if score #p mu matches 0 run data modify storage mugos:hud bar.pvp set value "PvP kapalı"

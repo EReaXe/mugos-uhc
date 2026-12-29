@@ -1,1 +1,1 @@
-$data modify entity @s CustomName set value {text:"$(player)  ❤ $(hp)  •  bağlantı yok"}
+$data modify entity @s CustomName set value {text:"$(player)  •  bağlantı yok"}
