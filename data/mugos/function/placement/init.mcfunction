@@ -13,14 +13,13 @@ scoreboard players operation #pad mu = #gap mu
 scoreboard players add #pad mu 5
 scoreboard players operation #pad mu /= #two mu
 scoreboard players operation #pad mu > #margin mu
-scoreboard players add #pad mu 5
-scoreboard players operation #pitch mu = #pad mu
-scoreboard players operation #pitch mu *= #two mu
-scoreboard players add #pitch mu 32
-scoreboard players operation #grid mu = #width mu
-scoreboard players operation #grid mu /= #pitch mu
-scoreboard players operation #grid mu < #eight mu
-scoreboard players operation #grid mu > #two mu
+# Normal tarama merkezden 5 blok sapabilir. Dar alanlarda doğrudan 8 blok aralıklı örnekle.
+scoreboard players set #compact mu 0
+function mugos:placement/grid {offset:5,window:32}
+execute if score #capacity mu < #teams mu run scoreboard players set #compact mu 1
+execute if score #compact mu matches 1 run scoreboard players remove #pad mu 5
+execute if score #compact mu matches 1 run function mugos:placement/grid {offset:0,window:8}
+execute if score #capacity mu < #teams mu run return 0
 scoreboard players operation #cell mu = #width mu
 scoreboard players operation #cell mu /= #grid mu
 scoreboard players operation #high mu = #cell mu

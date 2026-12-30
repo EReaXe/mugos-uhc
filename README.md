@@ -83,6 +83,8 @@ Yönetici için en kısa yol:
 | `/trigger uhc` | Oyuncu menüsü |
 | `/trigger mu_menu set 1` | Yönetici paneli |
 
+**Kapat** ile aynı anda gelen bir sayfa değişikliği veya form kaydı iptal edilir. Bir ayarı değiştirdikten sonra yeni ekranı görmeyi bekleyip menüyü kapatın.
+
 G tuşu çalışmıyorsa **Seçenekler → Kontroller** ekranında **Hızlı Eylemler** tuşunun atamasına bakın.
 
 **Yönetici paneli** düğmesini herkes görür, ama panel yalnızca yöneticilerde açılır. Diğerleri **Yönetici ol** ekranını görür.
@@ -154,7 +156,7 @@ Takım numarası ayarlı takım sayısından büyükse **Takım sayısını değ
 
 **Harita ayarları** genişliği ve merkezi değiştirdiğiniz ekrana gider. **Yüklemeyi başlat** maç alanını önceden oluşturur ve her takım için güvenli başlangıç noktası arar. 2000 blokluk harita uzun sürer ve disk alanı ister. İlerleme lobide alt satırda ve **Hazırlık durumu** ekranında görünür. Beklerken takımları düzenleyebilirsiniz.
 
-Yeterli güvenli nokta bulunamazsa farklı noktalarla iki kez daha denenir. Yine olmazsa maç başlamaz ve yöneticiler uyarılır. Bu durumda merkezi değiştirin, haritayı büyütün veya yeni dünya açın.
+Yükleme başlamadan önce takımların alana sığıp sığmadığı kontrol edilir. Dar alanlarda daha sık örnek alınır. Yeterli güvenli nokta bulunamazsa farklı noktalarla iki kez daha denenir. Yine olmazsa maç başlamaz ve yöneticiler uyarılır. Bu durumda merkezi değiştirin, haritayı büyütün veya yeni dünya açın.
 
 **Hazırlık durumu** ekranı:
 
@@ -269,11 +271,27 @@ Süre dolunca yüzeye dönene kadar parlarsınız. Rakipler sizi blokların arka
 | **Final** | 1 | 1–500 | Finalde sabit kalan alan. |
 | **Merkez X**, **Merkez Z** | 0, 0 | ±29.000.000 | Haritanın merkezi. |
 | **Merkezi buraya al** | | | Durduğunuz yeri merkez yapar. |
-| **Takım mesafesi** | 350 | 1–20.000 | Takımların başlangıçları arasındaki en az mesafe. |
+| **Takım mesafesi** | Otomatik | 1–20.000 | Takımların başlangıçları arasındaki en az mesafe. |
+| **Sınır payı** | Otomatik | 1–20.000 | Başlangıç noktalarının sınıra en az uzaklığı. Sınır hasarını etkilemez. |
 | **Sınır toleransı** | 0 | 0–100 | Sınırın kaç blok dışına kadar hasar alınmayacağı. |
 | **Merkez kontrolü** | açık | | Merkezde okyanus veya yüksek dağ varsa başlatmayı engeller. |
 
 Merkez veya genişlik değişirse haritayı yeniden hazırlayın.
+
+**Takım mesafesi** ve **Sınır payı** başlangıç genişliğine göre ayrı ayrı hesaplanır. Bir değeri **Kaydet** ile sabitlerseniz genişlik değiştiğinde o değer korunur. Tekrar otomatik hesaplamak için aynı ayarı açıp **Varsayılana dön** düğmesine basın. Bu seçimler oyuncu sayısına göre çalışan **Otomatik ölçek** ayarından bağımsızdır. Mesafeler değişirse haritayı yeniden hazırlayın.
+
+| Genişlik (blok) | Takım mesafesi | Sınır payı |
+|---:|---:|---:|
+| 100 | 12 | 5 |
+| 300 | 50 | 20 |
+| 500 | 80 | 30 |
+| 1000 | 150 | 50 |
+| 1500 | 250 | 75 |
+| 2000 | 350 | 100 |
+| 3000 | 500 | 150 |
+| 4000 | 700 | 200 |
+
+Ara değerler doğrusal hesaplanır ve aşağı yuvarlanır. 4000 bloktan sonra aynı oranlar korunur. Küçük haritalarda **İlk hedef** değerini başlangıç genişliğinden küçük tutun.
 
 #### Oynanış kuralları
 
@@ -422,7 +440,8 @@ Maç sonunda MVP, en çok öldürme, en uzak öldürme, hasar, iyileşme, elmas,
 | "Kadro bekleniyor" | Eksik veya takımsız oyuncu var. **Oyuncu listesi**'nden kontrol edin. |
 | Her düğme Hazırlık durumunu açıyor | Başlatma bekliyor ve ayarlar kilitli. **Başlatmayı iptal et**'e basın. |
 | "Geri sayım durdu" | Bir oyuncu veya başlatan yönetici çıktı. Herkes gelince yeniden başlatın. |
-| "Güvenli başlangıç yetersiz" | Merkezi değiştirin, haritayı büyütün veya yeni dünya açın. |
+| "Harita çok dar" | Takım mesafesi ve sınır payı için **Varsayılana dön** seçeneğini kullanın veya başlangıç genişliğini artırın. |
+| "Arazi tarandı. Güvenli başlangıç sayısı…" | Merkezi değiştirin, haritayı büyütün veya yeni dünya açın. |
 | Takım adı kaydedilmiyor | Ad yazmak için operatörlük gerekir. Ad 1–12 karakter olmalı, çift tırnak ve ters eğik çizgi içermemeli. |
 
 ---

@@ -46,4 +46,4 @@ execute if score #players mu matches 5 run scoreboard players set #width mu 3200
 execute if score #players mu matches 6 run scoreboard players set #width mu 3500
 execute if score #players mu matches 7 run scoreboard players set #width mu 3800
 execute if score #players mu matches 8 run scoreboard players set #width mu 4000
-function mugos:gen/validate
+function mugos:config/spacing

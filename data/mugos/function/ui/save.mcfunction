@@ -17,3 +17,4 @@ execute if score @s mu_key matches 15 run return run function mugos:set_buffer w
 execute if score @s mu_key matches 16 run return run function mugos:set_teams with storage mugos:ui form
 execute if score @s mu_key matches 17 run return run function mugos:set_players with storage mugos:ui form
 execute if score @s mu_key matches 18..19 run return run function mugos:ui/penalty_field {mode:"save"}
+execute if score @s mu_key matches 20 run return run function mugos:set_margin with storage mugos:ui form

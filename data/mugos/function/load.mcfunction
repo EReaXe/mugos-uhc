@@ -85,3 +85,8 @@ function mugos:config/feedback
 execute if score #active mu matches 0 if score #practice mu matches 1 run function mugos:config/restore_own
 execute unless score #rise mu matches 1.. run scoreboard players set #rise mu 60
 execute unless score #reenter mu matches 1.. run scoreboard players set #reenter mu 15
+# Eski dünyalarda elle değiştirilmiş mesafeyi koru.
+execute unless score #manualGap mu matches 0..1 unless score #gap mu matches 350 run scoreboard players set #manualGap mu 1
+scoreboard players add #manualGap mu 0
+scoreboard players add #manualMargin mu 0
+execute if score #active mu matches 0 run function mugos:config/spacing

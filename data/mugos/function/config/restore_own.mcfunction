@@ -20,4 +20,4 @@ scoreboard players reset #own_width mu
 scoreboard players reset #practice mu
 data remove storage mugos:practice site
 function mugos:config/derive
-function mugos:gen/validate
+function mugos:config/spacing

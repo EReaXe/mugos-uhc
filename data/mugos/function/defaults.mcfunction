@@ -10,6 +10,8 @@ scoreboard players set #final mu 1
 scoreboard players set #x mu 0
 scoreboard players set #z mu 0
 scoreboard players set #gap mu 350
+scoreboard players set #manualGap mu 0
+scoreboard players set #manualMargin mu 0
 scoreboard players set #buffer mu 0
 scoreboard players set #difficulty mu 3
 scoreboard players set #nether mu 0

@@ -105,3 +105,4 @@ execute if score @s mu_menu matches 230 run return run function mugos:ui/default
 execute if score @s mu_menu matches 310 run return run function mugos:ui/penalties
 execute if score @s mu_menu matches 311 run return run function mugos:ui/penalty_open {key:18}
 execute if score @s mu_menu matches 312 run return run function mugos:ui/penalty_open {key:19}
+execute if score @s mu_menu matches 313 run return run function mugos:edit_margin

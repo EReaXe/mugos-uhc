@@ -1,3 +1,5 @@
+execute unless score #ggap mu = #gap mu run return run function mugos:gen/cancel
+execute unless score #gmargin mu = #margin mu run return run function mugos:gen/cancel
 execute unless score #gw mu = #width mu run return run function mugos:gen/cancel
 execute unless score #gx mu = #x mu run return run function mugos:gen/cancel
 execute unless score #gz mu = #z mu run return run function mugos:gen/cancel
